@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Minh Anh &amp; Thu Hà — Thiệp cưới</title>
+  <meta name="description" content="Trân trọng kính mời bạn đến dự lễ cưới của Minh Anh &amp; Thu Hà.">
+  <meta property="og:title" content="Minh Anh &amp; Thu Hà — Save the date">
+  <meta property="og:image" content="https://picsum.photos/seed/wedding-hero/1200/630">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Playfair+Display:wght@400;600&display=swap&subset=vietnamese" rel="stylesheet">
+  <link rel="stylesheet" href="https://unpkg.com/aos@2.3.4/dist/aos.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="locked">
+
+  <!-- ===== Màn hình phong bì mở thiệp ===== -->
+  <div id="envelope" class="envelope" role="dialog" aria-label="Mở thiệp cưới">
+    <div class="envelope__inner">
+      <p class="envelope__to">Thân gửi</p>
+      <p class="envelope__guest" id="guestName">Quý khách</p>
+      <div class="seal" aria-hidden="true">M&amp;H</div>
+      <button class="btn" id="openBtn">Mở thiệp</button>
+    </div>
+  </div>
+
+  <!-- Nút nhạc -->
+  <button class="music-btn" id="musicBtn" aria-label="Bật/tắt nhạc" aria-pressed="false">♪</button>
+  <audio id="bgm" src="assets/music/song.mp3" loop preload="none"></audio>
+
+  <!-- Hiệu ứng cánh hoa rơi -->
+  <div class="petals" aria-hidden="true"></div>
+
+  <!-- ===== Hero ===== -->
+  <header class="hero">
+    <div class="hero__overlay"></div>
+    <div class="hero__content">
+      <p class="eyebrow" data-aos="fade-down">Save the date</p>
+      <h1 class="script" data-aos="zoom-in" data-aos-delay="200"><span>Minh Anh</span> <span class="amp">&amp;</span> <span>Thu Hà</span></h1>
+      <p class="hero__date" data-aos="fade-up" data-aos-delay="400">20 · 12 · 2026</p>
+    </div>
+    <a href="#invite" class="scroll-hint" aria-label="Cuộn xuống">⌄</a>
+  </header>
+
+  <main>
+    <!-- ===== Lời mời ===== -->
+    <section id="invite" class="section invite">
+      <img class="ornament" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 20'%3E%3Cpath d='M0 10h80M120 10h80' stroke='%23b8935a' stroke-width='1'/%3E%3Ccircle cx='100' cy='10' r='6' fill='none' stroke='%23b8935a'/%3E%3Ccircle cx='100' cy='10' r='2' fill='%23b8935a'/%3E%3C/svg%3E" alt="">
+      <p class="lead" data-aos="fade-up">
+        "Hai tâm hồn, một nhịp đập. Chúng tôi trân trọng kính mời bạn đến chung vui
+        trong ngày trọng đại của chúng tôi."
+      </p>
+
+      <div class="couple">
+        <figure class="person" data-aos="fade-right">
+          <img src="https://picsum.photos/seed/groom/500/600" alt="Chú rể Minh Anh" loading="lazy">
+          <figcaption>
+            <span class="role">Chú rể</span>
+            <h2 class="script">Minh Anh</h2>
+            <p>Con ông Nguyễn Văn A &amp; bà Trần Thị B</p>
+          </figcaption>
+        </figure>
+        <div class="couple__and script" data-aos="zoom-in">&amp;</div>
+        <figure class="person" data-aos="fade-left">
+          <img src="https://picsum.photos/seed/bride/500/600" alt="Cô dâu Thu Hà" loading="lazy">
+          <figcaption>
+            <span class="role">Cô dâu</span>
+            <h2 class="script">Thu Hà</h2>
+            <p>Con ông Lê Văn C &amp; bà Phạm Thị D</p>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- ===== Đếm ngược ===== -->
+    <section class="section countdown-wrap">
+      <h2 class="title" data-aos="fade-up">Đếm ngược đến ngày vui</h2>
+      <!-- Sửa ngày cưới ở data-date (giờ Việt Nam +07:00) -->
+      <div id="countdown" class="countdown" data-date="2026-12-20T10:00:00+07:00" data-aos="fade-up" data-aos-delay="150">
+        <div><span data-unit="days">00</span><small>Ngày</small></div>
+        <div><span data-unit="hours">00</span><small>Giờ</small></div>
+        <div><span data-unit="minutes">00</span><small>Phút</small></div>
+        <div><span data-unit="seconds">00</span><small>Giây</small></div>
+      </div>
+    </section>
+
+    <!-- ===== Sự kiện ===== -->
+    <section class="section events">
+      <h2 class="title" data-aos="fade-up">Sự kiện cưới</h2>
+      <div class="events__grid">
+        <article class="event-card" data-aos="flip-left">
+          <h3>Lễ Vu Quy</h3>
+          <p class="event-card__time">08:00 · Thứ Bảy, 19/12/2026</p>
+          <p>Tư gia nhà gái<br>123 Đường Hoa Sữa, Quận 1, TP. Hồ Chí Minh</p>
+          <a class="btn btn--outline" href="https://maps.google.com/?q=123+Hoa+Sua+Quan+1" target="_blank" rel="noopener">Xem bản đồ</a>
+        </article>
+        <article class="event-card" data-aos="flip-right" data-aos-delay="150">
+          <h3>Tiệc Cưới</h3>
+          <p class="event-card__time">10:00 · Chủ Nhật, 20/12/2026</p>
+          <p>Trung tâm tiệc cưới White Palace<br>194 Hoàng Văn Thụ, Phú Nhuận, TP. Hồ Chí Minh</p>
+          <a class="btn btn--outline" href="https://maps.google.com/?q=White+Palace+Hoang+Van+Thu" target="_blank" rel="noopener">Xem bản đồ</a>
+        </article>
+      </div>
+    </section>
+
+    <!-- ===== Album ===== -->
+    <section class="section gallery-wrap">
+      <h2 class="title" data-aos="fade-up">Album ảnh cưới</h2>
+      <div class="gallery">
+        <img src="https://picsum.photos/seed/w1/600/800" alt="Ảnh cưới 1" loading="lazy" data-aos="fade-up">
+        <img src="https://picsum.photos/seed/w2/600/400" alt="Ảnh cưới 2" loading="lazy" data-aos="fade-up">
+        <img src="https://picsum.photos/seed/w3/600/600" alt="Ảnh cưới 3" loading="lazy" data-aos="fade-up">
+        <img src="https://picsum.photos/seed/w4/600/800" alt="Ảnh cưới 4" loading="lazy" data-aos="fade-up">
+        <img src="https://picsum.photos/seed/w5/600/450" alt="Ảnh cưới 5" loading="lazy" data-aos="fade-up">
+        <img src="https://picsum.photos/seed/w6/600/700" alt="Ảnh cưới 6" loading="lazy" data-aos="fade-up">
+      </div>
+    </section>
+
+    <!-- ===== Xác nhận tham dự ===== -->
+    <section class="section rsvp">
+      <h2 class="title" data-aos="fade-up">Xác nhận tham dự</h2>
+      <!-- Thay YOUR_FORM_ID bằng ID form tạo trên formspree.io -->
+      <form id="rsvpForm" class="rsvp__form" action="https://formspree.io/f/YOUR_FORM_ID" method="POST" data-aos="fade-up">
+        <label>Họ và tên<input name="name" required autocomplete="name"></label>
+        <label>Số người tham dự
+          <select name="guests">
+            <option>1</option><option>2</option><option>3</option><option>4+</option>
+          </select>
+        </label>
+        <fieldset>
+          <legend>Bạn sẽ đến chứ?</legend>
+          <label class="inline"><input type="radio" name="attend" value="yes" checked> Chắc chắn rồi</label>
+          <label class="inline"><input type="radio" name="attend" value="no"> Rất tiếc, mình bận</label>
+        </fieldset>
+        <label>Lời chúc<textarea name="message" rows="3"></textarea></label>
+        <button class="btn" type="submit">Gửi xác nhận</button>
+        <p class="rsvp__status" id="rsvpStatus" role="status" aria-live="polite"></p>
+      </form>
+    </section>
+
+    <!-- ===== Mừng cưới ===== -->
+    <section class="section gift">
+      <h2 class="title" data-aos="fade-up">Hộp mừng cưới</h2>
+      <div class="gift__grid">
+        <div class="gift-card" data-aos="fade-up">
+          <h3>Chú rể</h3>
+          <p>Vietcombank<br><strong>0123 456 789</strong><br>NGUYEN MINH ANH</p>
+        </div>
+        <div class="gift-card" data-aos="fade-up" data-aos-delay="150">
+          <h3>Cô dâu</h3>
+          <p>Techcombank<br><strong>9876 543 210</strong><br>LE THU HA</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p class="script">Thank you</p>
+    <p>Sự hiện diện của bạn là niềm vinh hạnh của gia đình chúng tôi.</p>
+  </footer>
+
+  <script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,170 @@
+/* ===== Style 1 — Phong bì xanh sage ép nổi ===== */
+:root {
+  --sage: #98ac80;
+  --sage-dark: #5d7048;
+  --sage-deep: #7f9468;
+  --gold: #a88a55;
+  --linen: #f6f1e7;
+  --font-script: "Great Vibes", cursive;
+  --font-body: "Cormorant Garamond", Georgia, serif;
+  --env-w: min(78vw, 38svh, 420px);  /* bề rộng phong bì */
+  --drop: 8svh;                       /* hạ phong bì xuống để có chỗ cho nắp & thiệp trồi lên */
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html, body { height: 100%; }
+body {
+  margin: 0;
+  overflow: hidden;
+  font-family: var(--font-body);
+  color: var(--sage-dark);
+  background:
+    radial-gradient(ellipse 60% 50% at 50% 40%, #fffdf8 0%, transparent 70%),
+    radial-gradient(circle at 15% 85%, rgba(152, 172, 128, .25), transparent 40%),
+    radial-gradient(circle at 85% 10%, rgba(168, 138, 85, .15), transparent 40%),
+    var(--linen);
+}
+
+.stage {
+  position: relative;
+  min-height: 100vh; min-height: 100svh;
+  display: grid; place-items: center;
+}
+
+/* Kích thước phong bì theo khung nhìn; hạ thấp để có chỗ cho thiệp trồi lên */
+.scene {
+  position: relative;
+  width: var(--env-w);
+  aspect-ratio: 528 / 734;
+  top: var(--drop);                     /* không dùng translate: GSAP ghi đè transform */
+  cursor: pointer;
+  /* Lúc đóng dùng ảnh gốc (con dấu in sẵn + bóng thật); bóc dấu thì đổi sang ảnh đã xoá dấu */
+  --env: url("../assets/images/envelope-closed.webp");
+}
+.scene.is-unsealed { --env: url("../assets/images/envelope.webp"); }
+
+.ground {
+  position: absolute; left: 50%; top: calc(50% + var(--drop) + var(--env-w) * .66);
+  width: min(70vw, 34svh, 380px); height: 28px;
+  margin-left: calc(min(70vw, 34svh, 380px) / -2);
+  background: radial-gradient(ellipse, rgba(60, 70, 45, .28), transparent 70%);
+  filter: blur(6px);
+}
+
+/* Lớp trong lòng phong bì */
+.back {
+  position: absolute; inset: 0; z-index: 0;
+  border-radius: 4px;
+  background: linear-gradient(#768a60, var(--sage-deep) 45%, #8aa073);
+}
+
+/* Nắp phong bì: lật 3D quanh mép trên (GSAP điều khiển rotationX) */
+.flap {
+  position: absolute; top: 0; left: 0; z-index: 4;
+  width: 100%; height: 58.04%;            /* 426 / 734 px của ảnh gốc */
+  transform-style: preserve-3d;
+}
+.flap__face {
+  position: absolute; inset: 0;
+  backface-visibility: hidden; -webkit-backface-visibility: hidden;
+  clip-path: polygon(0 0, 100% 0, 100% 46.24%, 49.43% 100%, 0 42.49%);
+}
+.flap__front { background: var(--env) top / 100% auto no-repeat; }
+.flap__back {
+  transform: rotateY(180deg);
+  background: linear-gradient(to bottom, #8ea478, #a3b68c);
+}
+
+/* Mặt trước túi phong bì (che phần dưới thiệp) */
+.pocket {
+  position: absolute; inset: 0; z-index: 3;
+  background: var(--env) center / 100% 100% no-repeat;
+  clip-path: polygon(0 24.66%, 49.43% 58.04%, 100% 26.84%, 100% 100%, 0 100%);
+}
+
+/* Thiệp bên trong */
+.card {
+  position: absolute; z-index: 2;
+  left: 9.4%; top: 1.5%; width: 81.2%;
+  aspect-ratio: 429 / 717;
+  container-type: inline-size;
+  filter: drop-shadow(0 6px 14px rgba(60, 60, 40, .18));
+  overflow: hidden;
+}
+.card__bg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.card__content {
+  position: absolute; inset: 25% 13% 21%;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  text-align: center;
+}
+.card__content p { margin: 0; }
+.card__eyebrow { font-size: 4.2cqw; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; color: var(--gold); }
+.card__sub { font-size: 5cqw; font-style: italic; margin-top: 1.5cqw !important; }
+.card__names {
+  margin: 6cqw 0;
+  display: flex; flex-direction: column; align-items: center;
+  font: 400 13cqw/1.05 var(--font-script);
+  color: var(--sage-dark);
+}
+.card__names .amp { font-size: 9cqw; color: var(--gold); }
+.card__date { font-size: 5cqw; letter-spacing: .08em; }
+.card__date strong { display: block; font-size: 8cqw; font-weight: 600; letter-spacing: .12em; margin-top: 1cqw; }
+.card__place { font-size: 4.2cqw; margin-top: 5cqw !important; opacity: .85; }
+
+/* Vệt sáng lướt qua thiệp sau khi mở */
+.card::after {
+  content: ""; position: absolute; inset: -20%;
+  background: linear-gradient(115deg, transparent 40%, rgba(255, 255, 255, .55) 50%, transparent 60%);
+  translate: -100% 0;
+  pointer-events: none;
+}
+.card.is-shown::after { animation: shine 1.6s .2s ease-in-out; }
+@keyframes shine { to { translate: 100% 0; } }
+
+/* Con dấu sáp */
+.seal {
+  position: absolute; z-index: 5;
+  left: 51.52%; top: 50.82%; width: 41%;
+  padding: 0; border: 0; background: none; cursor: pointer;
+  border-radius: 50%;
+  animation: glow 2.4s ease-in-out infinite;
+}
+.seal img { display: block; width: 100%; }
+.seal:hover { filter: brightness(1.05); }
+.seal:focus-visible { outline: 3px solid var(--gold); outline-offset: 4px; }
+@keyframes glow {
+  50% { filter: drop-shadow(0 0 14px rgba(255, 244, 214, .95)); }
+}
+
+.hint {
+  position: absolute; left: 50%; top: calc(100% + 18px);
+  translate: -50% 0;
+  width: max-content; max-width: 90vw; margin: 0;
+  font-size: clamp(.95rem, 2.5vw, 1.15rem); font-style: italic; letter-spacing: .05em;
+  color: var(--sage-dark);
+  animation: breathe 2.4s ease-in-out infinite;
+}
+@keyframes breathe { 50% { opacity: .45; } }
+
+/* Hạt lấp lánh khi bóc con dấu & lá rơi */
+.spark {
+  position: fixed; left: 0; top: 0; z-index: 20;
+  width: 9px; height: 9px; margin: -4.5px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #fff8e6, #e8d6a8);
+  pointer-events: none;
+}
+.spark.leaf { width: 12px; height: 7px; border-radius: 12px 0; background: var(--sage); }
+
+.replay {
+  position: fixed; right: 16px; bottom: calc(16px + env(safe-area-inset-bottom)); z-index: 30;
+  padding: .6em 1.2em;
+  font: 600 .95rem var(--font-body); color: var(--sage-dark);
+  background: rgba(255, 255, 255, .7); border: 1px solid rgba(93, 112, 72, .3); border-radius: 999px;
+  cursor: pointer;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .seal, .hint { animation: none; }
+  .card.is-shown::after { animation: none; }
+}
