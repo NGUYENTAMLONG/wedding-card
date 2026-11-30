@@ -16,7 +16,11 @@ Landing Pages/
 │   ├── tools/split_assets.py   # tách ảnh bộ thiệp gốc -> envelope/seal/card .webp
 │   ├── tools/rsvp-apps-script.gs  # lưu RSVP & lời chúc vào Google Sheets
 │   └── assets/images/          # photos/ = ảnh cưới đã tối ưu (.webp)
-└── style-2/ ...          # Mẫu tiếp theo: copy cấu trúc style-1
+├── style-2/              # Mẫu 2: clone style-1 + màu nước loang, bướm bay, cuộn phim, trình phát nhạc
+│   ├── js/player.js            # trình phát nhạc dạng sticker góc màn hình
+│   └── assets/images/wc-*.svg  # vệt màu nước & mặt nạ viền loang (SVG feTurbulence)
+├── assets/               # Ảnh/nhạc gốc bạn tải về (nguồn để tối ưu, không dùng trực tiếp)
+└── style-N/ ...          # Mẫu tiếp theo: copy cấu trúc style-1
 ```
 
 ## Thêm mẫu mới
@@ -47,6 +51,13 @@ Toàn bộ chữ (tên, gia đình, địa chỉ, giờ, chuyện tình, số t�
 | Tên khách trên thiệp | gửi link dạng `.../style-1/?to=Anh%20Tuấn` |
 
 **Form xác nhận tham dự:** làm theo hướng dẫn trong `style-1/tools/rsvp-apps-script.gs`, rồi dán URL Web App vào `RSVP_ENDPOINT` ở đầu `style-1/js/page.js`. Chưa dán thì form chạy chế độ demo (lời chúc chỉ hiện trên máy người gửi).
+
+## Style 2 — khác gì style-1
+- Vệt màu nước (`wc-green/beige/white.svg`) loang ra khi cuộn tới; ảnh, hero, section sage có viền loang (`wc-mask.svg`, `wc-edge*.svg`).
+- Hình vẽ tay tự vẽ theo thao tác cuộn: sợi chỉ đỏ nối cô dâu – chú rể, đôi nhẫn, dây leo trong "Chuyện tình yêu".
+- "Chuyện tình yêu" cuộn ngang (ghim section) trên màn hình cao ≥ 620px; màn hình thấp tự về bố cục xếp dọc.
+- Album dạng hai dải cuộn phim trượt ngược chiều; bươm bướm bay thay lá rơi.
+- Nhạc: `assets/music/a-thousand-years.mp3`; đổi bài thì thay file và sửa tên bài trong `index.html` (`.player__title`, `.player__artist`) + `js/player.js` (MediaMetadata).
 
 ## Chạy thử
 `python3 -m http.server` rồi vào http://localhost:8000 (nên chạy qua server: bản đồ, sao chép số tài khoản cần http/https).

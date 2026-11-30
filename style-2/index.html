@@ -1,0 +1,468 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Bảo Lâm &amp; Ngọc Anh — Thiệp cưới 20.12.2026</title>
+  <meta name="description" content="Trân trọng kính mời bạn đến chung vui trong ngày cưới của Bảo Lâm & Ngọc Anh — Chủ Nhật, 20.12.2026.">
+  <meta name="theme-color" content="#98ac80">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Bảo Lâm & Ngọc Anh — Save the date 20.12.2026">
+  <meta property="og:description" content="Trân trọng kính mời bạn đến chung vui trong ngày trọng đại của chúng mình.">
+  <meta property="og:image" content="https://nguyentamlong.github.io/wedding-card/style-2/assets/images/og.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+
+  <link rel="preload" as="image" href="assets/images/envelope-closed.webp">
+  <link rel="preload" as="image" href="assets/images/envelope.webp">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Montserrat:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/glightbox@3.3.0/dist/css/glightbox.min.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="is-locked">
+
+  <!-- ================= MỞ THIỆP ================= -->
+  <div class="intro" id="intro">
+    <img class="wc wc--intro" src="assets/images/wc-green.svg" alt="" aria-hidden="true" style="--x:-18%;--y:-6%;--w:70%">
+    <img class="wc wc--intro" src="assets/images/wc-beige.svg" alt="" aria-hidden="true" style="--x:55%;--y:62%;--w:65%">
+    <div class="ground" aria-hidden="true"></div>
+    <div class="scene">
+      <div class="back" aria-hidden="true"></div>
+      <div class="flap" aria-hidden="true">
+        <div class="flap__face flap__front"></div>
+        <div class="flap__face flap__back"></div>
+      </div>
+      <article class="card">
+        <img src="assets/images/card.webp" alt="" class="card__bg">
+        <div class="card__content">
+          <p class="card__eyebrow">Trân trọng kính mời</p>
+          <p class="card__guest" hidden></p>
+          <p class="card__sub">đến dự lễ thành hôn của</p>
+          <h2 class="card__names">
+            <span>Bảo Lâm</span>
+            <span class="amp">&amp;</span>
+            <span>Ngọc Anh</span>
+          </h2>
+          <p class="card__date">11:00 · Chủ Nhật<strong>20 . 12 . 2026</strong></p>
+          <p class="card__place">Sage Garden Convention<br>TP. Hồ Chí Minh</p>
+        </div>
+      </article>
+      <div class="pocket" aria-hidden="true"></div>
+      <button class="seal" aria-label="Mở thiệp cưới">
+        <img src="assets/images/seal.webp" alt="">
+      </button>
+      <p class="hint">Chạm vào con dấu để mở thiệp</p>
+    </div>
+    <button class="enter" hidden>Xem thiệp <span aria-hidden="true">⌄</span></button>
+  </div>
+
+  <div class="progress" aria-hidden="true"></div>
+
+  <!-- ================= TRÌNH PHÁT NHẠC (sticker góc màn hình) ================= -->
+  <audio id="bgm" src="assets/music/a-thousand-years.mp3" loop preload="none"></audio>
+  <div class="player" id="player" hidden>
+    <div class="player__panel" id="playerPanel" hidden>
+      <div class="player__head">
+        <span class="player__cover" aria-hidden="true"></span>
+        <div class="player__meta">
+          <p class="player__title">A Thousand Years</p>
+          <p class="player__artist">Christina Perri</p>
+        </div>
+        <button class="player__close" aria-label="Thu nhỏ trình phát">
+          <svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg>
+        </button>
+      </div>
+      <input class="player__seek" type="range" min="0" max="1000" value="0" aria-label="Tua bài hát">
+      <div class="player__time"><span class="player__cur">0:00</span><span class="player__dur">--:--</span></div>
+      <div class="player__controls">
+        <button data-act="loop" aria-pressed="true" aria-label="Lặp lại bài hát">
+          <svg viewBox="0 0 24 24"><path d="M17 2l3 3-3 3"/><path d="M4 11V9a4 4 0 0 1 4-4h12"/><path d="M7 22l-3-3 3-3"/><path d="M20 13v2a4 4 0 0 1-4 4H4"/></svg>
+        </button>
+        <button data-act="back" aria-label="Lùi 10 giây">
+          <svg viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/><text x="12" y="15.5" text-anchor="middle">10</text></svg>
+        </button>
+        <button data-act="toggle" class="player__play" aria-label="Phát nhạc">
+          <svg class="i-play" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+          <svg class="i-pause" viewBox="0 0 24 24"><path d="M7 5h3v14H7zM14 5h3v14h-3z"/></svg>
+        </button>
+        <button data-act="fwd" aria-label="Tới 10 giây">
+          <svg viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-3-6.7L21 8"/><path d="M21 3v5h-5"/><text x="12" y="15.5" text-anchor="middle">10</text></svg>
+        </button>
+        <button data-act="mute" aria-pressed="false" aria-label="Tắt tiếng">
+          <svg class="i-vol" viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg>
+          <svg class="i-mute" viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M17 9l5 6M22 9l-5 6"/></svg>
+        </button>
+      </div>
+      <label class="player__volume">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z"/></svg>
+        <input class="player__vol" type="range" min="0" max="100" value="70" aria-label="Âm lượng">
+      </label>
+    </div>
+    <button class="player__sticker" aria-expanded="false" aria-controls="playerPanel" aria-label="Mở trình phát nhạc">
+      <span class="player__disc" aria-hidden="true"></span>
+      <span class="player__eq" aria-hidden="true"><i></i><i></i><i></i></span>
+    </button>
+    <p class="player__now" aria-hidden="true">♪ A Thousand Years</p>
+  </div>
+
+  <!-- Nhành lá dùng làm đường phân cách (JS nhân bản vào các .sprig) -->
+  <template id="sprigTpl">
+    <svg viewBox="0 0 240 40" aria-hidden="true">
+      <path d="M8 22C50 22 80 15 108 21"/><path d="M232 22C190 22 160 15 132 21"/>
+      <path d="M38 21q6-11 18-8q-7 9-18 8z"/><path d="M62 19q8 9 19 5q-8-8-19-5z"/><path d="M84 17q5-10 16-9q-5 9-16 9z"/>
+      <path d="M202 21q-6-11-18-8q7 9 18 8z"/><path d="M178 19q-8 9-19 5q8-8 19-5z"/><path d="M156 17q-5-10-16-9q5 9 16 9z"/>
+      <path d="M120 30c-7-5-11-9-11-13a5.5 5.5 0 0 1 11-1a5.5 5.5 0 0 1 11 1c0 4-4 8-11 13z"/>
+    </svg>
+  </template>
+
+  <div class="page">
+    <!-- ================= HERO (ảnh viền màu nước) ================= -->
+    <header class="hero">
+      <div class="hero__media"><img src="assets/images/photos/hero.webp" alt="Bảo Lâm và Ngọc Anh dưới tấm voan" width="1000" height="1333" class="hero__img"></div>
+      <div class="hero__shade"></div>
+      <img class="hero__rose" src="assets/images/rose-b.webp" alt="" aria-hidden="true" width="600" height="535">
+      <div class="hero__content">
+        <p class="hero__eyebrow">Save the date</p>
+        <h1 class="hero__names">
+          <span class="hero__name">Bảo Lâm</span>
+          <span class="hero__amp">&amp;</span>
+          <span class="hero__name">Ngọc Anh</span>
+        </h1>
+        <p class="hero__date">20 · 12 · 2026</p>
+      </div>
+      <a href="#invite" class="hero__cue" aria-label="Cuộn xuống"><span></span></a>
+    </header>
+
+    <!-- ================= LỜI MỜI: CÔ DÂU & CHÚ RỂ ================= -->
+    <section class="sec invite" id="invite">
+      <img class="wc" src="assets/images/wc-green.svg" alt="" aria-hidden="true" style="--x:-30%;--y:10%;--w:80%">
+      <img class="wc" src="assets/images/wc-beige.svg" alt="" aria-hidden="true" style="--x:45%;--y:38%;--w:85%">
+
+      <blockquote class="invite__quote">
+        <p>“Yêu nhau không phải là nhìn nhau, mà là cùng nhau nhìn về một hướng.”</p>
+        <cite>— Antoine de Saint-Exupéry</cite>
+      </blockquote>
+
+      <p class="invite__announce" data-reveal>Trân trọng báo tin lễ thành hôn của con chúng tôi</p>
+
+      <div class="duo">
+        <figure class="duo__person duo__person--groom">
+          <div class="duo__photo"><img src="assets/images/photos/groom.webp" alt="Chú rể Nguyễn Bảo Lâm" width="736" height="981" loading="lazy"></div>
+          <figcaption>
+            <span class="duo__role">Chú rể</span>
+            <span class="duo__name">Bảo Lâm</span>
+          </figcaption>
+        </figure>
+        <figure class="duo__person duo__person--bride">
+          <div class="duo__photo"><img src="assets/images/photos/bride.webp" alt="Cô dâu Lê Ngọc Anh" width="736" height="1308" loading="lazy"></div>
+          <figcaption>
+            <span class="duo__role">Cô dâu</span>
+            <span class="duo__name">Ngọc Anh</span>
+          </figcaption>
+        </figure>
+        <!-- Hình vẽ tay: sợi chỉ đỏ nối hai người thành trái tim — tự vẽ khi cuộn -->
+        <svg class="duo__thread draw-scrub" viewBox="0 0 320 120" aria-hidden="true">
+          <path d="M8 96C60 104 104 92 132 70"/>
+          <path d="M132 70C112 52 112 22 136 18C152 15 160 30 160 40C160 30 168 15 184 18C208 22 208 52 188 70C178 80 168 88 160 98C152 88 142 80 132 70"/>
+          <path d="M188 70C216 92 260 104 312 96"/>
+        </svg>
+      </div>
+
+      <div class="xi" aria-hidden="true">囍</div>
+
+      <div class="families">
+        <div class="family family--groom">
+          <h3>Nhà trai</h3>
+          <p>Ông <strong>Nguyễn Văn Bình</strong></p>
+          <p>Bà <strong>Trần Thị Hoa</strong></p>
+          <address>Số 12 Hoa Sữa, phường Bến Thành<br>TP. Hồ Chí Minh</address>
+        </div>
+        <div class="family family--bride">
+          <h3>Nhà gái</h3>
+          <p>Ông <strong>Lê Văn Minh</strong></p>
+          <p>Bà <strong>Phạm Thị Lan</strong></p>
+          <address>Số 45 Nguyễn Trãi, phường Chợ Quán<br>TP. Hồ Chí Minh</address>
+        </div>
+      </div>
+
+      <p class="invite__when" data-reveal>
+        Hôn lễ được cử hành vào lúc <strong>09 giờ 00, Chủ Nhật</strong><br>
+        ngày <strong>20 tháng 12 năm 2026</strong><br>
+        <em>(tức ngày 12 tháng 11 năm Bính Ngọ)</em>
+      </p>
+    </section>
+
+    <!-- ================= LỊCH & ĐẾM NGƯỢC ================= -->
+    <section class="sec sec--sage save" id="save">
+      <img class="wc" src="assets/images/wc-white.svg" alt="" aria-hidden="true" style="--x:-35%;--y:-4%;--w:90%">
+      <img class="wc" src="assets/images/wc-white.svg" alt="" aria-hidden="true" style="--x:50%;--y:55%;--w:80%">
+      <header class="sec__head">
+        <p class="sec__kicker">Save the date</p>
+        <h2 class="sec__title">Ngày chung đôi</h2>
+      </header>
+
+      <!-- Hình vẽ tay: đôi nhẫn cưới — tự vẽ theo thao tác cuộn -->
+      <svg class="rings draw-scrub" viewBox="0 0 240 170" aria-hidden="true">
+        <circle cx="92" cy="104" r="46"/><circle cx="92" cy="104" r="38"/>
+        <circle cx="148" cy="104" r="46"/><circle cx="148" cy="104" r="38"/>
+        <path d="M80 56l12-16 12 16-12 12z"/><path d="M80 56h24M86 56l6-16 6 16M92 68V56"/>
+        <path d="M34 34v16M26 42h16"/><path d="M204 44v12M198 50h12"/><path d="M196 150v10M191 155h10"/><path d="M46 146v8M42 150h8"/>
+        <path d="M120 30c-4-3-7-5-7-8a3.5 3.5 0 0 1 7-.6a3.5 3.5 0 0 1 7 .6c0 3-3 5-7 8z"/>
+      </svg>
+
+      <!-- Ngày cưới dùng cho lịch, đếm ngược & nút thêm vào lịch (giờ Việt Nam) -->
+      <div class="calendar" id="calendar" data-date="2026-12-20T11:00:00+07:00" data-reveal></div>
+
+      <div class="countdown" id="countdown" data-reveal>
+        <div><span data-unit="d">00</span><small>Ngày</small></div>
+        <div><span data-unit="h">00</span><small>Giờ</small></div>
+        <div><span data-unit="m">00</span><small>Phút</small></div>
+        <div><span data-unit="s">00</span><small>Giây</small></div>
+      </div>
+      <p class="countdown__done" hidden>Chúng mình đã về chung một nhà ♥</p>
+
+      <a class="btn btn--light" id="addCal" target="_blank" rel="noopener" data-reveal
+         data-title="Tiệc cưới Bảo Lâm & Ngọc Anh"
+         data-start="20261220T040000Z" data-end="20261220T070000Z"
+         data-location="Sage Garden Convention, 88 Võ Văn Kiệt, TP. Hồ Chí Minh">Thêm vào Google Calendar</a>
+    </section>
+
+    <!-- ================= CHUYỆN TÌNH YÊU (cuộn ngang, dây leo tự vẽ) ================= -->
+    <section class="sec story" id="story">
+      <header class="sec__head">
+        <p class="sec__kicker">Our love story</p>
+        <h2 class="sec__title">Chuyện tình yêu</h2>
+        <div class="sprig"></div>
+      </header>
+      <div class="story__viewport">
+        <div class="story__track">
+          <svg class="story__vine" aria-hidden="true"></svg>
+          <article class="chapter">
+            <span class="chapter__no">01</span>
+            <figure class="chapter__photo"><img src="assets/images/photos/field.webp" alt="Chạy trên cánh đồng cỏ" width="564" height="846" loading="lazy"></figure>
+            <time>Tháng 9 · 2019</time>
+            <h3>Lần đầu gặp gỡ</h3>
+            <p>Một buổi chiều cuối thu trên cánh đồng cỏ lau, hai người lạ cùng chạy trú một cơn mưa bất chợt — và quên luôn đường về.</p>
+          </article>
+          <article class="chapter">
+            <span class="chapter__no">02</span>
+            <figure class="chapter__photo"><img src="assets/images/photos/horse.webp" alt="Nụ hôn bên chú ngựa trắng" width="736" height="981" loading="lazy"></figure>
+            <time>2020 — 2024</time>
+            <h3>Những ngày hẹn hò</h3>
+            <p>Những chuyến đi chẳng cần lý do, những buổi chiều nắng vàng. Chúng mình học cách lắng nghe và trân trọng từng điều nhỏ bé của nhau.</p>
+          </article>
+          <article class="chapter">
+            <span class="chapter__no">03</span>
+            <figure class="chapter__photo"><img src="assets/images/photos/veil.webp" alt="Dưới tấm voan lúc hoàng hôn" width="719" height="958" loading="lazy"></figure>
+            <time>Tháng 6 · 2025</time>
+            <h3>Lời cầu hôn</h3>
+            <p>Dưới tấm voan trắng bay trong gió chiều, anh hỏi một câu thật khẽ. Em đã khóc, rồi gật đầu — câu trả lời dễ nhất trong đời.</p>
+          </article>
+          <article class="chapter">
+            <span class="chapter__no">04</span>
+            <figure class="chapter__photo"><img src="assets/images/photos/golf.webp" alt="Bộ ảnh cưới trên đồi cỏ" width="1000" height="1333" loading="lazy"></figure>
+            <time>Tháng 10 · 2026</time>
+            <h3>Bộ ảnh cưới đầu tiên</h3>
+            <p>Một ngày lộng gió trên đồi cỏ xanh, tà váy và tấm voan bay như muốn kể giúp chúng mình câu chuyện này.</p>
+          </article>
+          <article class="chapter chapter--end">
+            <svg class="chapter__heart" viewBox="0 0 120 110" aria-hidden="true"><path d="M60 100C22 72 6 52 6 32A26 26 0 0 1 60 22A26 26 0 0 1 114 32C114 52 98 72 60 100Z"/></svg>
+            <h3>Và câu chuyện<br>vẫn còn tiếp tục…</h3>
+            <p>20 · 12 · 2026</p>
+          </article>
+        </div>
+      </div>
+      <p class="story__hint" aria-hidden="true">Cuộn để lật từng trang <span>⟶</span></p>
+    </section>
+
+    <!-- ================= SỰ KIỆN ================= -->
+    <section class="sec events" id="events">
+      <img class="wc" src="assets/images/wc-green.svg" alt="" aria-hidden="true" style="--x:40%;--y:4%;--w:90%">
+      <img class="wc" src="assets/images/wc-beige.svg" alt="" aria-hidden="true" style="--x:-40%;--y:48%;--w:90%">
+      <header class="sec__head">
+        <p class="sec__kicker">Wedding events</p>
+        <h2 class="sec__title">Sự kiện cưới</h2>
+        <div class="sprig"></div>
+      </header>
+
+      <article class="event">
+        <div class="event__icon"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M8 22 24 9l16 13"/><path d="M12 19v20h24V19"/><path d="M24 34c-4-3-6-5-6-7.5a3 3 0 0 1 6-.8a3 3 0 0 1 6 .8c0 2.5-2 4.5-6 7.5z"/></svg></div>
+        <h3>Lễ Vu Quy</h3>
+        <p class="event__host">Tại tư gia nhà gái</p>
+        <div class="event__time">
+          <strong>08:00</strong>
+          <span>Thứ Bảy<br><b>19.12.2026</b><br><em>Âm lịch: 11.11 Bính Ngọ</em></span>
+        </div>
+        <address>Số 45 Nguyễn Trãi, phường Chợ Quán, TP. Hồ Chí Minh</address>
+        <a class="btn btn--outline" href="https://www.google.com/maps/search/?api=1&query=45+Nguy%E1%BB%85n+Tr%C3%A3i+Ch%E1%BB%A3+Qu%C3%A1n+H%E1%BB%93+Ch%C3%AD+Minh" target="_blank" rel="noopener">Chỉ đường</a>
+      </article>
+
+      <article class="event">
+        <div class="event__icon"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="18" cy="28" r="10"/><circle cx="30" cy="28" r="10"/><path d="M14 14l4-5 4 5"/><path d="M15 14h6"/></svg></div>
+        <h3>Lễ Thành Hôn</h3>
+        <p class="event__host">Tại tư gia nhà trai</p>
+        <div class="event__time">
+          <strong>09:00</strong>
+          <span>Chủ Nhật<br><b>20.12.2026</b><br><em>Âm lịch: 12.11 Bính Ngọ</em></span>
+        </div>
+        <address>Số 12 Hoa Sữa, phường Bến Thành, TP. Hồ Chí Minh</address>
+        <a class="btn btn--outline" href="https://www.google.com/maps/search/?api=1&query=12+Hoa+S%E1%BB%AFa+B%E1%BA%BFn+Th%C3%A0nh+H%E1%BB%93+Ch%C3%AD+Minh" target="_blank" rel="noopener">Chỉ đường</a>
+      </article>
+
+      <article class="event event--main">
+        <div class="event__icon"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M13 8h10l-1 12a4 4 0 0 1-8 0z"/><path d="M18 24v14M13 38h10"/><path d="M25 8h10l-1 12a4 4 0 0 1-8 0z"/><path d="M30 24v14M25 38h10"/><path d="M14 14h8M26 14h8"/></svg></div>
+        <h3>Tiệc Cưới</h3>
+        <p class="event__host">Sage Garden Convention — Sảnh Ngọc Lan</p>
+        <div class="event__time">
+          <strong>11:00</strong>
+          <span>Chủ Nhật<br><b>20.12.2026</b><br><em>Đón khách từ 10:30</em></span>
+        </div>
+        <address>88 Võ Văn Kiệt, phường Cầu Ông Lãnh, TP. Hồ Chí Minh</address>
+        <div class="event__map">
+          <iframe title="Bản đồ đến tiệc cưới" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+                  src="https://maps.google.com/maps?q=V%C3%B5%20V%C4%83n%20Ki%E1%BB%87t%2C%20H%E1%BB%93%20Ch%C3%AD%20Minh&z=15&output=embed"></iframe>
+        </div>
+        <a class="btn" href="https://www.google.com/maps/search/?api=1&query=88+V%C3%B5+V%C4%83n+Ki%E1%BB%87t+H%E1%BB%93+Ch%C3%AD+Minh" target="_blank" rel="noopener">Chỉ đường đến tiệc</a>
+      </article>
+    </section>
+
+    <!-- ================= ALBUM: CUỘN PHIM ================= -->
+    <section class="sec film-sec" id="gallery">
+      <header class="sec__head">
+        <p class="sec__kicker">Our moments</p>
+        <h2 class="sec__title">Cuộn phim kỷ niệm</h2>
+        <div class="sprig"></div>
+      </header>
+      <div class="film-wrap film-wrap--a">
+        <div class="film">
+          <span class="film__label">LÂM ♥ ANH · SAGE 400</span>
+          <a href="assets/images/photos/hero.webp" class="glightbox film__frame" data-gallery="album" data-n="1"><img src="assets/images/photos/hero.webp" alt="Dưới tấm voan" width="1000" height="1333" loading="lazy"></a>
+          <a href="assets/images/photos/church.webp" class="glightbox film__frame" data-gallery="album" data-n="2"><img src="assets/images/photos/church.webp" alt="Điệu nhảy trong nhà thờ" width="736" height="1104" loading="lazy"></a>
+          <a href="assets/images/photos/white.webp" class="glightbox film__frame" data-gallery="album" data-n="3"><img src="assets/images/photos/white.webp" alt="Chú rể trong bộ vest trắng" width="933" height="1400" loading="lazy"></a>
+          <a href="assets/images/photos/field.webp" class="glightbox film__frame" data-gallery="album" data-n="4"><img src="assets/images/photos/field.webp" alt="Cánh đồng cỏ" width="564" height="846" loading="lazy"></a>
+          <a href="assets/images/photos/golf.webp" class="glightbox film__frame" data-gallery="album" data-n="5"><img src="assets/images/photos/golf.webp" alt="Đồi cỏ xanh" width="1000" height="1333" loading="lazy"></a>
+        </div>
+      </div>
+      <div class="film-wrap film-wrap--b">
+        <div class="film">
+          <span class="film__label">20 · 12 · 2026 ▸</span>
+          <a href="assets/images/photos/bride.webp" class="glightbox film__frame" data-gallery="album" data-n="6"><img src="assets/images/photos/bride.webp" alt="Cô dâu với bó hoa" width="736" height="1308" loading="lazy"></a>
+          <a href="assets/images/photos/horse.webp" class="glightbox film__frame" data-gallery="album" data-n="7"><img src="assets/images/photos/horse.webp" alt="Bên chú ngựa trắng" width="736" height="981" loading="lazy"></a>
+          <a href="assets/images/photos/groom.webp" class="glightbox film__frame" data-gallery="album" data-n="8"><img src="assets/images/photos/groom.webp" alt="Chú rể" width="736" height="981" loading="lazy"></a>
+          <a href="assets/images/photos/veil.webp" class="glightbox film__frame" data-gallery="album" data-n="9"><img src="assets/images/photos/veil.webp" alt="Tấm voan lúc hoàng hôn" width="719" height="958" loading="lazy"></a>
+          <a href="assets/images/photos/church.webp" class="film__frame" data-n="10" tabindex="-1" aria-hidden="true"><img src="assets/images/photos/church.webp" alt="" width="736" height="1104" loading="lazy"></a>
+        </div>
+      </div>
+      <p class="film__hint">Chạm vào khung hình để xem ảnh lớn</p>
+    </section>
+
+    <!-- ================= MỪNG CƯỚI ================= -->
+    <section class="sec sec--sage gift" id="gift">
+      <img class="wc" src="assets/images/wc-white.svg" alt="" aria-hidden="true" style="--x:40%;--y:-8%;--w:90%">
+      <header class="sec__head">
+        <p class="sec__kicker">Wedding gift</p>
+        <h2 class="sec__title">Hộp mừng cưới</h2>
+        <div class="sprig"></div>
+      </header>
+      <p class="gift__lead" data-reveal>Sự hiện diện của bạn là món quà ý nghĩa nhất với chúng mình. Nếu không thể đến chung vui, bạn có thể gửi lời chúc qua hộp mừng cưới nhé.</p>
+
+      <button class="giftbox" aria-expanded="false" aria-controls="giftPanel">
+        <span class="giftbox__lid"><span class="giftbox__bow"></span></span>
+        <span class="giftbox__body"></span>
+        <span class="visually-hidden">Mở hộp mừng cưới</span>
+      </button>
+      <p class="giftbox__hint">Chạm vào hộp quà</p>
+
+      <div class="gift__panel" id="giftPanel" hidden>
+        <!-- data-bank: mã ngân hàng VietQR (VCB, TCB, MB, ACB...). Xoá data-demo khi đã điền số tài khoản thật -->
+        <div class="qr-card" data-bank="VCB" data-account="0000000000" data-name="NGUYEN BAO LAM" data-demo>
+          <h3>Mừng cưới chú rể</h3>
+          <div class="qr-card__qr"><img alt="Mã QR chuyển khoản mừng cưới chú rể" width="220" height="220"></div>
+          <p>Vietcombank<br><strong class="qr-card__acc">0000000000</strong><br>NGUYỄN BẢO LÂM</p>
+          <button class="btn btn--outline qr-card__copy">Sao chép số tài khoản</button>
+        </div>
+        <div class="qr-card" data-bank="TCB" data-account="0000000000" data-name="LE NGOC ANH" data-demo>
+          <h3>Mừng cưới cô dâu</h3>
+          <div class="qr-card__qr"><img alt="Mã QR chuyển khoản mừng cưới cô dâu" width="220" height="220"></div>
+          <p>Techcombank<br><strong class="qr-card__acc">0000000000</strong><br>LÊ NGỌC ANH</p>
+          <button class="btn btn--outline qr-card__copy">Sao chép số tài khoản</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= XÁC NHẬN THAM DỰ & LỜI CHÚC ================= -->
+    <section class="sec rsvp" id="rsvp">
+      <img class="wc" src="assets/images/wc-green.svg" alt="" aria-hidden="true" style="--x:-40%;--y:20%;--w:90%">
+      <img class="wc" src="assets/images/wc-beige.svg" alt="" aria-hidden="true" style="--x:50%;--y:60%;--w:80%">
+      <header class="sec__head">
+        <p class="sec__kicker">RSVP</p>
+        <h2 class="sec__title">Xác nhận tham dự</h2>
+        <div class="sprig"></div>
+      </header>
+      <p class="rsvp__lead" data-reveal>Bạn vui lòng xác nhận trước ngày <strong>10.12.2026</strong> để chúng mình chuẩn bị chu đáo nhất nhé.</p>
+
+      <form class="rsvp__form" id="rsvpForm" novalidate>
+        <label class="field">Họ và tên
+          <input name="name" required maxlength="80" autocomplete="name" placeholder="Tên của bạn">
+        </label>
+        <div class="field">
+          <span>Bạn là khách của</span>
+          <div class="choices">
+            <label><input type="radio" name="side" value="Nhà trai" checked><span>Nhà trai</span></label>
+            <label><input type="radio" name="side" value="Nhà gái"><span>Nhà gái</span></label>
+          </div>
+        </div>
+        <div class="field">
+          <span>Bạn sẽ đến chứ?</span>
+          <div class="choices">
+            <label><input type="radio" name="attend" value="Có" checked><span>Chắc chắn rồi!</span></label>
+            <label><input type="radio" name="attend" value="Không"><span>Rất tiếc, mình bận</span></label>
+          </div>
+        </div>
+        <label class="field">Số người tham dự
+          <select name="guests">
+            <option>1</option><option>2</option><option>3</option><option>4</option><option>5+</option>
+          </select>
+        </label>
+        <label class="field">Lời chúc gửi cô dâu chú rể
+          <textarea name="message" rows="3" maxlength="300" placeholder="Viết đôi lời chúc phúc…"></textarea>
+        </label>
+        <button class="btn" type="submit">Gửi xác nhận</button>
+        <p class="rsvp__status" role="status" aria-live="polite"></p>
+      </form>
+
+      <h3 class="wishes__title" data-reveal>Sổ lưu bút</h3>
+      <div class="wishes" aria-label="Lời chúc từ khách mời">
+        <div class="wishes__row"><div class="wishes__track"></div></div>
+        <div class="wishes__row wishes__row--rev"><div class="wishes__track"></div></div>
+      </div>
+    </section>
+
+    <!-- ================= CẢM ƠN ================= -->
+    <footer class="thanks">
+      <div class="thanks__media"><img src="assets/images/photos/church.webp" alt="Bảo Lâm và Ngọc Anh khiêu vũ trong nhà thờ" width="736" height="1104" loading="lazy"></div>
+      <img class="thanks__rose" src="assets/images/rose-a.webp" alt="" aria-hidden="true" width="259" height="340" loading="lazy">
+      <div class="thanks__content">
+        <p class="thanks__script">Thank you</p>
+        <p>Cảm ơn bạn đã dành thời gian đọc thiệp mời và trở thành một phần trong câu chuyện của chúng mình.</p>
+        <p class="thanks__sign">Bảo Lâm &amp; Ngọc Anh · 20.12.2026</p>
+        <p class="thanks__tag">#LamAnhWedding</p>
+      </div>
+    </footer>
+  </div>
+
+  <div class="toast" role="status" aria-live="polite"></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/SplitText.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/DrawSVGPlugin.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/MotionPathPlugin.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/glightbox@3.3.0/dist/js/glightbox.min.js"></script>
+  <script src="js/intro.js"></script>
+  <script src="js/player.js"></script>
+  <script src="js/page.js"></script>
+</body>
+</html>
