@@ -192,9 +192,7 @@ function heroIn() {
     .fromTo(".hero__name", wipeFrom, { ...wipeTo, stagger: 0.55 }, 0.5)
     .from(".hero__amp", { scale: 0, rotation: -40, autoAlpha: 0, duration: 0.8, ease: "back.out(2.5)" }, 1.1)
     .from(date.chars, { y: 24, autoAlpha: 0, stagger: 0.04, duration: 0.6, ease: "power3.out" }, 1.8)
-    .from(".hero__cue", { autoAlpha: 0, y: -12, duration: 0.6 }, 2.4)
-    .from(".hero__rose", { scale: 0.3, rotation: -70, autoAlpha: 0, duration: 1.8, ease: "back.out(1.4)" }, 0.8)
-    .to(".hero__rose", { rotation: "-=5", duration: 3, yoyo: true, repeat: -1, ease: "sine.inOut" });
+    .from(".hero__cue", { autoAlpha: 0, y: -12, duration: 0.6 }, 2.4);
 }
 
 function scrollAnimations() {
@@ -288,8 +286,7 @@ function scrollAnimations() {
   gsap.fromTo(".thanks__media img", { scale: 1.3 }, { scale: 1, ease: "none", scrollTrigger: { trigger: ".thanks", start: "top bottom", end: "bottom bottom", scrub: true } });
   gsap.timeline({ scrollTrigger: onEnter(".thanks", "top 55%") })
     .fromTo(".thanks__script", wipeFrom, { ...wipeTo, duration: 1.6 })
-    .from(".thanks__content p:not(.thanks__script)", { y: 20, autoAlpha: 0, stagger: 0.15, duration: 0.8 }, 0.8)
-    .from(".thanks__rose", { scale: 0.3, rotation: -50, autoAlpha: 0, duration: 1.4, ease: "back.out(1.5)" }, 0.2);
+    .from(".thanks__content p:not(.thanks__script)", { y: 20, autoAlpha: 0, stagger: 0.15, duration: 0.8 }, 0.8);
 }
 
 // Chuyện tình: khi màn hình đủ cao thì ghim section, cuộn dọc = trượt ngang, dây leo tự vẽ theo cuộn.
