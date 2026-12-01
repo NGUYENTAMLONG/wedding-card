@@ -19,6 +19,9 @@ Landing Pages/
 ├── style-2/              # Mẫu 2: clone style-1 + màu nước loang, bướm bay, cuộn phim, trình phát nhạc
 │   ├── js/player.js            # trình phát nhạc dạng sticker góc màn hình
 │   └── assets/images/wc-*.svg  # vệt màu nước & mặt nạ viền loang (SVG feTurbulence)
+├── style-3/              # Mẫu 3: giấy cắt xếp lớp + sổ cắt dán (scrapbook), mọi hoạ tiết dựng bằng code
+│   ├── tools/paper.py          # sinh vân giấy (ngà, kraft, giấy báo, sage) ra webp
+│   └── (nhạc dùng chung ../assets/musics/)
 ├── assets/               # Ảnh/nhạc gốc bạn tải về (nguồn để tối ưu, không dùng trực tiếp)
 └── style-N/ ...          # Mẫu tiếp theo: copy cấu trúc style-1
 ```
@@ -58,6 +61,11 @@ Toàn bộ chữ (tên, gia đình, địa chỉ, giờ, chuyện tình, số t�
 - "Chuyện tình yêu" cuộn ngang (ghim section) trên màn hình cao ≥ 620px; màn hình thấp tự về bố cục xếp dọc.
 - Album dạng hai dải cuộn phim trượt ngược chiều; bươm bướm bay thay lá rơi.
 - Nhạc: `assets/music/a-thousand-years.mp3`; đổi bài thì thay file và sửa tên bài trong `index.html` (`.player__title`, `.player__artist`) + `js/player.js` (MediaMetadata).
+
+## Style 3 — giấy cắt & cắt dán
+- Màn mở thiệp: 5 lớp giấy cắt khoét lỗ + cảnh cô dâu chú rể bằng giấy, sinh từ code (`js/intro.js`); nghiêng theo chuột / con quay điện thoại, chạm để "chui" qua các lớp.
+- Trang: tờ báo tin vui (ảnh in chấm báo), polaroid + băng dính washi, mảnh giấy xé (mép xé ngẫu nhiên — thuộc tính `data-tear="tblr"`), lịch xé, tem + dấu bưu điện, nhãn Dymo đếm ngược, vé mời có cuống xé, phong bì kraft, trang vở RSVP, giấy nhớ lời chúc.
+- Trên máy tính có thể kéo ảnh trong "Góc kỷ niệm" để sắp xếp lại (GSAP Draggable).
 
 ## Chạy thử
 `python3 -m http.server` rồi vào http://localhost:8000 (nên chạy qua server: bản đồ, sao chép số tài khoản cần http/https).
