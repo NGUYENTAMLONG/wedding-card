@@ -114,34 +114,36 @@ function burstFrom(el, count = 24, kinds = ["spark", "spark", "spark leaf"]) {
 }
 
 // ===== Bươm bướm =====
-const BF_COLORS = [["#d7e5c6", "#93ad7c"], ["#f6ead2", "#d2b285"], ["#ffffff", "#d9e3cc"], ["#f8dcd6", "#dba29b"]];
+const BF_COLORS = [["#eef5e6", "#a9c294"], ["#fbf3e4", "#dcc396"], ["#ffffff", "#cfdcc2"], ["#fcebe7", "#e2aaa2"]];
 const rand = (a, b) => a + Math.random() * (b - a);
 
-// Một con bướm bay theo đường cong; from = {x,y} để bay ra từ một điểm, bỏ trống = bay từ dưới màn hình lên
+// Một con bướm bay chập chờn theo đường cong; from = {x,y} để bay ra từ một điểm, bỏ trống = bay từ dưới màn hình lên.
+// Không xoay theo hướng bay (dễ bị lộn vòng); thay vào đó thân nghiêng nhẹ qua lại + nhấp nhô như bướm thật.
 function butterfly(from) {
   const b = document.createElement("i");
   const [c1, c2] = BF_COLORS[Math.floor(Math.random() * BF_COLORS.length)];
   b.className = "bf";
-  b.style.cssText = `--c1:${c1};--c2:${c2};--flap:${rand(0.14, 0.22).toFixed(2)}s`;
+  b.style.cssText = `--c1:${c1};--c2:${c2};--flap:${rand(0.9, 1.5).toFixed(2)}s;--delay:-${rand(0, 1.5).toFixed(2)}s`;
   b.innerHTML = '<i class="bf__w bf__w--l"></i><i class="bf__w bf__w--r"></i>';
   document.body.append(b);
   const W = innerWidth, H = innerHeight, start = from || { x: rand(0, W), y: H + 30 };
   const path = [start];
-  for (let i = 1; i <= 3; i++) {
-    path.push({ x: Math.min(W, Math.max(0, start.x + rand(-170, 170))), y: start.y - ((start.y + 60) * i) / 4 + rand(-50, 50) });
+  for (let i = 1; i <= 4; i++) {
+    path.push({ x: Math.min(W - 10, Math.max(10, start.x + rand(-140, 140))), y: start.y - ((start.y + 60) * i) / 5 + rand(-30, 30) });
   }
   path.push({ x: rand(0, W), y: -60 });
-  gsap.set(b, { x: start.x, y: start.y, scale: from ? 0.2 : rand(0.7, 1.1) });
-  gsap.to(b, {
-    motionPath: { path, curviness: 1.6, autoRotate: 90 }, // bướm vẽ quay đầu lên trên → xoay thêm 90°
-    ...(from && { scale: rand(0.8, 1.2) }),
-    duration: from ? rand(3.5, 5) : rand(10, 15), ease: from ? "power1.inOut" : "none",
-    onComplete: () => b.remove(),
+  const dur = from ? rand(4, 6) : rand(12, 18);
+  const sway = gsap.fromTo(b, { rotation: rand(-18, -6) }, { rotation: rand(6, 18), duration: rand(1.4, 2.2), yoyo: true, repeat: -1, ease: "sine.inOut" });
+  gsap.fromTo(b, { x: start.x, y: start.y, scale: from ? 0.3 : rand(0.75, 1.05) }, {
+    motionPath: { path, curviness: 1.25 },
+    scale: from ? rand(0.85, 1.1) : "+=0",
+    duration: dur, ease: "sine.inOut",
+    onComplete: () => { sway.kill(); b.remove(); },
   });
 }
 
 // Bướm bay nhẹ nhàng suốt trang (giới hạn số lượng để mượt trên điện thoại)
 function butterflies() {
   if (reduce) return;
-  setInterval(() => !document.hidden && $$(".bf").length < 6 && butterfly(), 2400);
+  setInterval(() => !document.hidden && $$(".bf").length < 5 && butterfly(), 3000);
 }
