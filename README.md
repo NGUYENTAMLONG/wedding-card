@@ -22,6 +22,7 @@ Landing Pages/
 ├── style-3/              # Mẫu 3: giấy cắt xếp lớp + sổ cắt dán (scrapbook), mọi hoạ tiết dựng bằng code
 │   ├── tools/paper.py          # sinh vân giấy (ngà, kraft, giấy báo, sage) ra webp
 │   └── (nhạc dùng chung ../assets/musics/)
+├── style-4/              # Mẫu 4: Minimalism Nâu — tối giản be/nâu, cành hoa khô SVG, album trượt, nút "Lưu QR"
 ├── assets/               # Ảnh/nhạc gốc bạn tải về (nguồn để tối ưu, không dùng trực tiếp)
 └── style-N/ ...          # Mẫu tiếp theo: copy cấu trúc style-1
 ```
@@ -66,6 +67,11 @@ Toàn bộ chữ (tên, gia đình, địa chỉ, giờ, chuyện tình, số t�
 - Màn mở thiệp: 5 lớp giấy cắt khoét lỗ + cảnh cô dâu chú rể bằng giấy, sinh từ code (`js/intro.js`); nghiêng theo chuột / con quay điện thoại, chạm để "chui" qua các lớp.
 - Trang: tờ báo tin vui (ảnh in chấm báo), polaroid + băng dính washi, mảnh giấy xé (mép xé ngẫu nhiên — thuộc tính `data-tear="tblr"`), lịch xé, tem + dấu bưu điện, nhãn Dymo đếm ngược, vé mời có cuống xé, phong bì kraft, trang vở RSVP, giấy nhớ lời chúc.
 - Trên máy tính có thể kéo ảnh trong "Góc kỷ niệm" để sắp xếp lại (GSAP Draggable).
+
+## Style 4 — Minimalism Nâu
+- Bìa thiệp ngà với cành hoa khô sinh bằng SVG (`js/cover.js`), lá khô rơi; bấm "Mở thiệp" thì tấm thiệp phóng ra phủ kín màn hình rồi tan vào trang.
+- Album trượt ngang (vuốt hoặc nút ‹ ›), hộp quà "Nhấn để mở" với nút **Lưu QR** (lưu thành ảnh PNG) và sao chép số tài khoản.
+- Nhạc: danh sách phát dùng chung với style-3 (`js/player.js`, file trong `assets/musics/`).
 
 ## Chạy thử
 `python3 -m http.server` rồi vào http://localhost:8000 (nên chạy qua server: bản đồ, sao chép số tài khoản cần http/https).
