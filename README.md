@@ -23,6 +23,7 @@ Landing Pages/
 │   ├── tools/paper.py          # sinh vân giấy (ngà, kraft, giấy báo, sage) ra webp
 │   └── (nhạc dùng chung ../assets/musics/)
 ├── style-4/              # Mẫu 4: Minimalism Nâu — tối giản be/nâu, cành hoa khô SVG, album trượt, nút "Lưu QR"
+├── style-5/              # Mẫu 5: Truyền thống Á Đông (đỏ son, vàng kim) — đang làm theo Dàn_ý_các_section.md
 ├── assets/               # Ảnh/nhạc gốc bạn tải về (nguồn để tối ưu, không dùng trực tiếp)
 └── style-N/ ...          # Mẫu tiếp theo: copy cấu trúc style-1
 ```
@@ -72,6 +73,11 @@ Toàn bộ chữ (tên, gia đình, địa chỉ, giờ, chuyện tình, số t�
 - Bìa thiệp ngà với cành hoa khô sinh bằng SVG (`js/cover.js`), lá khô rơi; bấm "Mở thiệp" thì tấm thiệp phóng ra phủ kín màn hình rồi tan vào trang.
 - Album trượt ngang (vuốt hoặc nút ‹ ›), hộp quà "Nhấn để mở" với nút **Lưu QR** (lưu thành ảnh PNG) và sao chép số tài khoản.
 - Nhạc: danh sách phát dùng chung với style-3 (`js/player.js`, file trong `assets/musics/`).
+
+## Style 5 — Truyền thống Á Đông (đang hoàn thiện)
+- Đã có: 1. Bìa (cửa trăng, Song Hỷ, mẫu đơn & hạc) · 2. Lời mời (bút viết tên) · 3. Cô dâu & Chú rể (ô cửa vòm, pháo hoa) · 4. Chuyện tình (đường mây tự vẽ, trăng đoàn viên).
+- Nền `bg-pattern.webp` là ô lát 930×1436 cắt đúng chu kỳ hoa văn → lặp liền mạch.
+- `tools/handwriting.py`: sinh nét chữ tên viết tay (cần `fonttools` + font Pinyon Script, Imperial Script).
 
 ## Chạy thử
 `python3 -m http.server` rồi vào http://localhost:8000 (nên chạy qua server: bản đồ, sao chép số tài khoản cần http/https).
