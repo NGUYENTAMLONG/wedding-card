@@ -27,14 +27,19 @@ if (window.gsap && !reduce) {
 
   // ---------- Chuyển động nhẹ liên tục ----------
   function idle() {
-    gsap.to(".corner--tr", { y: -10, rotation: 2, duration: 3.2, yoyo: true, repeat: -1, ease: "sine.inOut" });
-    gsap.to(".corner--bl", { y: 9, rotation: -2, duration: 3.8, yoyo: true, repeat: -1, ease: "sine.inOut" });
-    gsap.to(".corner--tl", { rotation: 1.5, transformOrigin: "0% 0%", duration: 4.5, yoyo: true, repeat: -1, ease: "sine.inOut" });
-    gsap.to(".corner--br", { rotation: -1.5, transformOrigin: "100% 100%", duration: 5, yoyo: true, repeat: -1, ease: "sine.inOut" });
+    floatCorners();
     gsap.to(".gate__hi", { filter: "drop-shadow(0 4px 10px rgba(40,0,5,.6)) drop-shadow(0 0 22px rgba(255,214,140,.75))", duration: 1.8, yoyo: true, repeat: -1, ease: "sine.inOut" });
     setInterval(sparkle, 700);
     setInterval(petal, 2600);
   }
+}
+
+// Hoạ tiết bốn góc bồng bềnh (gọi lại khi quay về bìa)
+function floatCorners() {
+  gsap.to(".corner--tr", { y: -10, rotation: 2, duration: 3.2, yoyo: true, repeat: -1, ease: "sine.inOut" });
+  gsap.to(".corner--bl", { y: 9, rotation: -2, duration: 3.8, yoyo: true, repeat: -1, ease: "sine.inOut" });
+  gsap.to(".corner--tl", { rotation: 1.5, transformOrigin: "0% 0%", duration: 4.5, yoyo: true, repeat: -1, ease: "sine.inOut" });
+  gsap.to(".corner--br", { rotation: -1.5, transformOrigin: "100% 100%", duration: 5, yoyo: true, repeat: -1, ease: "sine.inOut" });
 }
 
 // Bụi vàng bay lên chậm
@@ -60,10 +65,20 @@ function petal() {
 }
 
 // ---------- Mở thiệp: hoạ tiết bay ra & mờ dần → chữ trôi lên → cả bìa trượt lên, lộ trang 2 ----------
-$(".cover__open").addEventListener("click", openCover, { once: true });
+const cover = $("#cover");
+let coverBusy = false, invited = false;
+$(".cover__open").addEventListener("click", openCover);
 function openCover() {
-  const reveal = () => { document.body.classList.remove("is-locked"); startInvitation(); }; // js/invitation.js
-  if (!window.gsap || reduce) { $("#cover").remove(); reveal(); return; }
+  if (coverBusy) return;
+  coverBusy = true;
+  window.music?.start();                                      // js/player.js — phải gọi ngay trong cú bấm để trình duyệt cho phát nhạc
+  const reveal = () => {
+    document.body.classList.remove("is-locked");
+    window.music?.show();
+    if (!invited) { invited = true; startInvitation(); }      // js/invitation.js — chỉ chạy lần mở đầu tiên
+  };
+  const hide = () => { cover.inert = true; window.gsap ? gsap.set(cover, { autoAlpha: 0 }) : (cover.hidden = true); coverBusy = false; };
+  if (!window.gsap || reduce) { hide(); reveal(); return; }
 
   const r = $(".gate").getBoundingClientRect(), cx = r.left + r.width / 2, cy = r.top + r.height / 2;
   for (let i = 0; i < 26; i++) {
@@ -74,7 +89,7 @@ function openCover() {
     gsap.fromTo(s, { x: cx, y: cy, scale: 0 }, { x: cx + Math.cos(a) * d, y: cy + Math.sin(a) * d, scale: rand(1, 2), autoAlpha: 0, rotation: rand(0, 360), duration: rand(1.2, 2), ease: "power3.out", onComplete: () => s.remove() });
   }
   gsap.killTweensOf(".corner"); // dừng nhịp bồng bềnh để hoạ tiết bay ra mượt
-  gsap.timeline({ defaults: { ease: "power2.in" }, onComplete: () => $("#cover").remove() })
+  gsap.timeline({ defaults: { ease: "power2.in" }, onComplete: hide })
     .to(".gate__photo", { scale: 1.04, duration: 0.3, yoyo: true, repeat: 1, ease: "power2.out" }, 0)
     .to(".corner--tl", { x: -220, y: -170, rotation: -25, autoAlpha: 0, duration: 1.1 }, 0.15)
     .to(".corner--tr", { x: 240, y: -150, rotation: 15, autoAlpha: 0, duration: 1.1 }, 0.15)
@@ -82,6 +97,26 @@ function openCover() {
     .to(".corner--br", { x: 220, y: 190, rotation: 25, autoAlpha: 0, duration: 1.1 }, 0.22)
     .to(".cover__inner", { y: -70, autoAlpha: 0, duration: 0.9, ease: "power2.inOut" }, 0.5)
     .to(".cover__frame", { autoAlpha: 0, duration: 0.6 }, 0.7)
-    .to("#cover", { yPercent: -100, duration: 1.1, ease: "power3.inOut" }, 0.95)
+    .to(cover, { yPercent: -100, duration: 1.1, ease: "power3.inOut" }, 0.95)
     .add(reveal, 1.35); // trang 2 bắt đầu khi bìa đang trượt lên
+}
+
+// ---------- Về bìa (nút cuối trang 2): bìa trượt xuống phủ lại, hoạ tiết bay về chỗ cũ, chữ hiện lại ----------
+$(".to-cover")?.addEventListener("click", closeCover);
+function closeCover() {
+  if (coverBusy) return;
+  coverBusy = true;
+  const back = () => { document.body.classList.add("is-locked"); window.scrollTo(0, 0); cover.scrollTop = 0; };   // trang phía sau về đầu, khuất dưới bìa
+  cover.hidden = false; cover.inert = false;
+  const done = () => { coverBusy = false; $(".cover__open").focus({ preventScroll: true }); };
+  if (!window.gsap || reduce) { window.gsap && gsap.set(cover, { autoAlpha: 1, yPercent: 0 }); back(); done(); return; }
+
+  gsap.killTweensOf(".corner");
+  gsap.timeline({ defaults: { ease: "power3.out" }, onComplete: () => { floatCorners(); done(); } })
+    .fromTo(cover, { autoAlpha: 1, yPercent: -100 }, { yPercent: 0, duration: 1.1, ease: "power3.inOut" }, 0)
+    .add(back, 1.1)
+    .to(".cover__frame", { autoAlpha: 1, duration: 0.7, ease: "power1.out" }, 0.9)
+    .to(".corner", { x: 0, y: 0, rotation: 0, autoAlpha: 1, duration: 1.3, stagger: 0.07 }, 0.95)
+    .to(".cover__inner", { y: 0, autoAlpha: 1, duration: 1, ease: "power2.out" }, 1.1)
+    .fromTo(".gate__photo", { scale: 0.96 }, { scale: 1, duration: 1.2, ease: "power2.out" }, 1.1);
 }
