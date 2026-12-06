@@ -3,14 +3,18 @@
 // Tắt nhạc: tiếng nhỏ dần, cần đọc nhấc ra về chỗ gác, đĩa quay chậm dần rồi dừng.
 // Gọi music.start() trong cú bấm "Mở thiệp" (trình duyệt chỉ cho phát nhạc sau thao tác của người xem), music.show() khi bìa đã mở.
 window.music = (() => {
-  const TRACK = { src: `../assets/musics/${encodeURIComponent("Đám Cưới Như Mơ.mp3")}`, title: "Đám Cưới Như Mơ", artist: "Khang Le" };
+  // Danh sách phát: hết bài tự chuyển bài kế, hết danh sách quay lại bài đầu (trừ khi bật "lặp 1 bài")
+  const PLAYLIST = [
+    { file: "Đám Cưới Trên Đường Quê.mp3", title: "Đám Cưới Trên Đường Quê", artist: "Quách Thành Danh, Dương Hồng Loan" },
+    { file: "Đám Cưới Như Mơ.mp3", title: "Đám Cưới Như Mơ", artist: "Khang Le" },
+    { file: "Thuyền Hoa.mp3", title: "Thuyền Hoa", artist: "Quang Linh, Hà Phương" },
+  ];
   const audio = $("#bgm"), player = $("#player"), deck = $(".player__deck"), panel = $("#playerPanel");
   const seekEl = $(".player__seek"), volEl = $(".player__vol"), curEl = $(".player__cur"), durEl = $(".player__dur");
   const btn = (act) => $(`[data-act="${act}"]`, player);
   const motion = window.gsap && !reduce;
-  let broken = false, started = false, on = false, fade = null;
+  let broken = false, started = false, on = false, fade = null, track = 0;
 
-  audio.src = TRACK.src;
   audio.volume = volEl.value / 100;
   const fmt = (t) => (Number.isFinite(t) ? `${Math.floor(t / 60)}:${String(Math.floor(t % 60)).padStart(2, "0")}` : "--:--");
   const fill = (el) => el.style.setProperty("--p", `${((el.value - el.min) / (el.max - el.min)) * 100}%`);
@@ -100,11 +104,66 @@ window.music = (() => {
   addEventListener("keydown", (e) => e.key === "Escape" && setPanel(false));
   addEventListener("pointerdown", (e) => !player.contains(e.target) && setPanel(false));
 
+  // ---------- Danh sách phát ----------
+  const listEl = $(".player__list", player);
+  listEl.innerHTML = PLAYLIST.map((t, i) => `<li><button type="button" data-track="${i}"><span>${i + 1}</span>${t.title}<small>${t.artist}</small></button></li>`).join("");
+  function loadTrack(i, autoplay) {
+    track = (i + PLAYLIST.length) % PLAYLIST.length;
+    const t = PLAYLIST[track];
+    audio.src = `../assets/musics/${encodeURIComponent(t.file)}`;
+    $(".player__title", player).textContent = t.title;
+    $(".player__artist", player).textContent = t.artist;
+    durEl.textContent = "--:--"; curEl.textContent = "0:00"; seekEl.value = 0; fill(seekEl);
+    $$("[data-track]", listEl).forEach((b, j) => b.setAttribute("aria-current", String(j === track)));
+    if ("mediaSession" in navigator) try { navigator.mediaSession.metadata = new MediaMetadata({ title: t.title, artist: t.artist, album: "Bảo Lâm & Ngọc Anh · 20.12.2026" }); } catch {}
+    if (autoplay) { fade?.kill(); audio.volume = volEl.value / 100; audio.play().catch(() => setUI(false)); }
+  }
+  audio.addEventListener("ended", () => loadTrack(track + 1, true));   // bật "lặp 1 bài" thì audio.loop = true nên không có "ended"
+  listEl.addEventListener("click", (e) => { const b = e.target.closest("[data-track]"); if (b) loadTrack(+b.dataset.track, true); });
+  loadTrack(0, false);
+
+  // ---------- Nhấn giữ & kéo máy hát tới chỗ bất kỳ (để không che nội dung) ----------
+  let drag = null, dragged = false;
+  deck.addEventListener("pointerdown", (e) => {
+    if (e.button) return;
+    const r = player.getBoundingClientRect();
+    drag = { id: e.pointerId, dx: e.clientX - r.left, dy: e.clientY - r.top, x0: e.clientX, y0: e.clientY, moving: false };
+    dragged = false;
+  });
+  addEventListener("pointermove", (e) => {
+    if (!drag || e.pointerId !== drag.id) return;
+    if (!drag.moving) {
+      if (Math.hypot(e.clientX - drag.x0, e.clientY - drag.y0) < 6) return;   // lệch dưới 6px vẫn coi là bấm
+      drag.moving = true;
+      deck.setPointerCapture?.(e.pointerId);
+      player.classList.add("is-dragging");
+      setPanel(false);
+    }
+    place(e.clientX - drag.dx, e.clientY - drag.dy);
+  });
+  const endDrag = (e) => {
+    if (!drag || e.pointerId !== drag.id) return;
+    dragged = drag.moving; drag = null;
+    player.classList.remove("is-dragging");
+  };
+  addEventListener("pointerup", endDrag);
+  addEventListener("pointercancel", endDrag);
+  deck.addEventListener("click", (e) => { if (dragged) { dragged = false; e.stopImmediatePropagation(); } }, true);   // vừa kéo xong thì không mở bảng
+  function place(x, y) {
+    const w = deck.offsetWidth, h = deck.offsetHeight;
+    x = Math.min(Math.max(8, x), innerWidth - w - 8);
+    y = Math.min(Math.max(8, y), innerHeight - h - 8);
+    Object.assign(player.style, { left: `${x}px`, top: `${y}px`, bottom: "auto" });
+    player.classList.toggle("is-top", y < innerHeight / 2);            // nửa trên: bảng mở xuống dưới
+    player.classList.toggle("is-right", x + w / 2 > innerWidth / 2);   // nửa phải: bảng & nhãn tên bài canh phải
+  }
+  addEventListener("resize", () => { if (player.style.top) { const r = player.getBoundingClientRect(); place(r.left, r.top); } });
+
   // Điều khiển từ màn hình khoá / tai nghe
   if ("mediaSession" in navigator) {
     const ms = navigator.mediaSession;
-    try { ms.metadata = new MediaMetadata({ title: TRACK.title, artist: TRACK.artist, album: "Bảo Lâm & Ngọc Anh · 20.12.2026" }); } catch {}
     [["play", () => play(true)], ["pause", () => play(false)], ["seekbackward", () => skip(-10)], ["seekforward", () => skip(10)],
+     ["previoustrack", () => loadTrack(track - 1, true)], ["nexttrack", () => loadTrack(track + 1, true)],
      ["seekto", (d) => (audio.currentTime = d.seekTime)]].forEach(([a, fn]) => { try { ms.setActionHandler(a, fn); } catch {} });
   }
 
@@ -116,7 +175,7 @@ window.music = (() => {
       if (!motion) return;
       gsap.from(deck, { y: 30, scale: 0.6, autoAlpha: 0, duration: 0.7, ease: "back.out(1.8)" });
       const now = $(".player__now", player);
-      now.textContent = `♪ ${TRACK.title}`;
+      now.textContent = `♪ ${PLAYLIST[track].title}`;
       gsap.timeline({ delay: 0.8 })
         .fromTo(now, { x: -10, autoAlpha: 0 }, { x: 0, autoAlpha: 1, duration: 0.5 })
         .to(now, { autoAlpha: 0, duration: 0.5 }, 4);

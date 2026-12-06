@@ -28,11 +28,13 @@ if (window.gsap && !reduce) {
   // ---------- Chuyển động nhẹ liên tục ----------
   function idle() {
     floatCorners();
-    gsap.to(".gate__hi", { filter: "drop-shadow(0 4px 10px rgba(40,0,5,.6)) drop-shadow(0 0 22px rgba(255,214,140,.75))", duration: 1.8, yoyo: true, repeat: -1, ease: "sine.inOut" });
+    hiGlow = gsap.to(".gate__hi", { filter: "drop-shadow(0 4px 10px rgba(40,0,5,.6)) drop-shadow(0 0 22px rgba(255,214,140,.75))", duration: 1.8, yoyo: true, repeat: -1, ease: "sine.inOut" });
     setInterval(sparkle, 700);
     setInterval(petal, 2600);
   }
 }
+
+let hiGlow = null;   // quầng sáng Song Hỷ: animate filter rất tốn (vẽ lại mỗi khung) → dừng khi bìa ẩn
 
 // Hoạ tiết bốn góc bồng bềnh (gọi lại khi quay về bìa)
 function floatCorners() {
@@ -77,7 +79,7 @@ function openCover() {
     window.music?.show();
     if (!invited) { invited = true; startInvitation(); }      // js/invitation.js — chỉ chạy lần mở đầu tiên
   };
-  const hide = () => { cover.inert = true; window.gsap ? gsap.set(cover, { autoAlpha: 0 }) : (cover.hidden = true); coverBusy = false; };
+  const hide = () => { cover.inert = true; window.gsap ? gsap.set(cover, { autoAlpha: 0 }) : (cover.hidden = true); hiGlow?.pause(); coverBusy = false; };
   if (!window.gsap || reduce) { hide(); reveal(); return; }
 
   const r = $(".gate").getBoundingClientRect(), cx = r.left + r.width / 2, cy = r.top + r.height / 2;
@@ -107,7 +109,7 @@ function closeCover() {
   if (coverBusy) return;
   coverBusy = true;
   const back = () => { document.body.classList.add("is-locked"); window.scrollTo(0, 0); cover.scrollTop = 0; };   // trang phía sau về đầu, khuất dưới bìa
-  cover.hidden = false; cover.inert = false;
+  cover.hidden = false; cover.inert = false; hiGlow?.resume();
   const done = () => { coverBusy = false; $(".cover__open").focus({ preventScroll: true }); };
   if (!window.gsap || reduce) { window.gsap && gsap.set(cover, { autoAlpha: 1, yPercent: 0 }); back(); done(); return; }
 

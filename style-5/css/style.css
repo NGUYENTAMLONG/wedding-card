@@ -111,9 +111,9 @@ h1, p { margin: 0; }
 
 /* ================= 2. LỜI NGỎ – LỜI MỜI ================= */
 .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-.invitation { position: relative; padding: 140px 12px 110px; }
+.invitation { position: relative; padding: 50px 12px 110px; }
 .lantern {
-  position: absolute; z-index: 4; top: 54px; right: 1%;
+  position: absolute; z-index: 4; top: 0px; right: 1%;
   width: min(44%, 230px);                   /* treo trên góc phải tấm thiệp, chỗ trống cạnh chữ Song Hỷ */                   /* treo đè lên góc trên phải tấm thiệp (góc trống, không che chữ) */
   transform-origin: 62% 0%;                 /* đung đưa quanh điểm treo */
   filter: drop-shadow(0 10px 14px rgba(40, 0, 5, .45));
@@ -206,9 +206,32 @@ h1, p { margin: 0; }
 .sec-title { position: relative; z-index: 2; margin-bottom: 52px; }
 .sec-title__kicker { font: 600 .95rem var(--font-caps); letter-spacing: .42em; padding-left: .42em; color: var(--gold); }
 .sec-title__name {
-  margin: 4px 0 6px; font: 500 clamp(2.2rem, 10vw, 2.8rem)/1.15 var(--font-head);
-  background: var(--gold-text); -webkit-background-clip: text; background-clip: text; color: transparent;
+  position: relative; width: fit-content; max-width: 100%; margin: 4px auto 6px; font: 500 clamp(2.2rem, 10vw, 2.8rem)/1.15 var(--font-head);
+  /* lớp trên: vệt sáng kim cương quét qua chữ · lớp dưới: vàng kim */
+  background: linear-gradient(105deg, transparent 42%, rgba(255, 255, 255, .95) 49%, #fffbe8 50%, rgba(255, 255, 255, .95) 51%, transparent 58%) -60% 0 / 250% 100% no-repeat, var(--gold-text);
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+  animation: titleGleam 4.5s ease-in-out infinite;
 }
+/* hai ngôi sao bốn cánh loé sáng trên nét chữ như mặt kim cương bắt ánh đèn */
+.sec-title__name::before, .sec-title__name::after {
+  content: ""; position: absolute; width: .55em; height: .55em; pointer-events: none;
+  background:
+    radial-gradient(circle, #fff 0 8%, rgba(255, 244, 200, .9) 14%, transparent 40%),
+    linear-gradient(transparent 46%, #fff 50%, transparent 54%),
+    linear-gradient(90deg, transparent 46%, #fff 50%, transparent 54%);
+  clip-path: polygon(50% 0, 56% 44%, 100% 50%, 56% 56%, 50% 100%, 44% 56%, 0 50%, 44% 44%);
+  transform: scale(0) rotate(0deg); opacity: 0;
+  animation: titleTwinkle 4.5s ease-in-out infinite;
+}
+.sec-title__name::before { top: -.05em; left: 12%; }
+.sec-title__name::after { bottom: .02em; right: 6%; width: .4em; height: .4em; animation-delay: 1.9s; }
+@keyframes titleGleam { 0%, 40% { background-position: 160% 0, 0 0; } 75%, 100% { background-position: -60% 0, 0 0; } }
+@keyframes titleTwinkle {
+  0%, 52%, 100% { transform: scale(0) rotate(0deg); opacity: 0; }
+  62% { transform: scale(1.15) rotate(45deg); opacity: 1; }
+  72% { transform: scale(.2) rotate(90deg); opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) { .sec-title__name, .sec-title__name::before, .sec-title__name::after { animation: none; } }
 .sec-title__rule { display: block; width: 200px; margin: 0 auto; overflow: visible; fill: none; stroke: var(--gold); stroke-width: 1.4; stroke-linecap: round; }
 .sec-title__rule path:nth-child(2) { fill: var(--gold); }
 
@@ -967,6 +990,26 @@ h1, p { margin: 0; }
 .player.is-playing .i-play, [aria-pressed="true"] > .i-vol { display: none; }
 .player__volume { display: flex; align-items: center; gap: 10px; color: #6e0812; }
 .player__volume svg { flex: none; width: 18px; height: 18px; }
+.player__list { list-style: none; margin: 10px 0 0; padding: 6px 0 0; border-top: 1px solid rgba(184, 135, 58, .45); }
+.player__list button {
+  display: grid; grid-template-columns: 1.4em 1fr; column-gap: 6px; width: 100%; padding: 6px 6px; text-align: left;
+  font: 600 .95rem/1.25 var(--font-head); color: #4a1208; background: none; border: 0; border-radius: 6px; cursor: pointer;
+}
+.player__list button:hover { background: rgba(156, 15, 28, .07); }
+.player__list span { font: 600 .8rem var(--font-caps); color: var(--gold-dark); }
+.player__list small { grid-column: 2; font: 600 .62rem var(--font-caps); letter-spacing: .12em; text-transform: uppercase; color: rgba(58, 22, 8, .6); }
+.player__list [aria-current="true"] { color: var(--red); background: rgba(156, 15, 28, .06); }
+.player__list [aria-current="true"] span { font-size: 0; }
+.player__list [aria-current="true"] span::before { content: "♪"; font-size: .9rem; color: var(--red); }
+
+/* Kéo máy hát: nhấn giữ rồi rê tới chỗ không che nội dung (js/player.js) */
+.player__deck { touch-action: none; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+.player.is-dragging .player__deck { cursor: grabbing; transform: scale(1.08); filter: drop-shadow(0 14px 18px rgba(30, 0, 5, .55)) drop-shadow(0 0 10px rgba(233, 192, 104, .6)); }
+.player.is-dragging .player__now { display: none; }
+.player__panel { max-height: calc(100dvh - 110px); overflow-y: auto; overscroll-behavior: contain; }
+.player.is-top .player__panel { bottom: auto; top: 78px; }
+.player.is-right .player__panel { left: auto; right: 0; }
+.player.is-right .player__now { left: auto; right: 74px; }
 
 /* ================= Phóng lớn ảnh ================= */
 .is-zoomable { cursor: zoom-in; }

@@ -9,6 +9,7 @@
   <link rel="preload" as="image" href="assets/images/bg-pattern.webp">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Cormorant+SC:wght@500;600&family=Great+Vibes&family=Noto+Serif:ital,wght@0,400;0,500;1,400&family=Playfair+Display:wght@500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css">
 </head>
@@ -823,14 +824,14 @@
   </main>
 
   <!-- ================= TRÌNH PHÁT NHẠC: máy hát đĩa than mini sơn mài (js/player.js) ================= -->
-  <audio id="bgm" preload="none" loop></audio>
+  <audio id="bgm" preload="none"></audio>
   <div class="player" id="player" hidden>
     <div class="player__panel" id="playerPanel" hidden>
       <div class="player__head">
         <span class="player__disc" aria-hidden="true"></span>
         <div class="player__meta">
-          <p class="player__title">Đám Cưới Như Mơ</p>
-          <p class="player__artist">Khang Le</p>
+          <p class="player__title">Đám Cưới Trên Đường Quê</p>
+          <p class="player__artist">Quách Thành Danh, Dương Hồng Loan</p>
         </div>
         <button class="player__close" aria-label="Thu nhỏ trình phát">
           <svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg>
@@ -839,7 +840,7 @@
       <input class="player__seek" type="range" min="0" max="1000" value="0" aria-label="Tua bài hát">
       <div class="player__time"><span class="player__cur">0:00</span><span class="player__dur">--:--</span></div>
       <div class="player__controls">
-        <button data-act="loop" aria-pressed="true" aria-label="Lặp lại bài hát">
+        <button data-act="loop" aria-pressed="false" aria-label="Lặp lại một bài">
           <svg viewBox="0 0 24 24"><path d="M17 2l3 3-3 3"/><path d="M4 11V9a4 4 0 0 1 4-4h12"/><path d="M7 22l-3-3 3-3"/><path d="M20 13v2a4 4 0 0 1-4 4H4"/></svg>
         </button>
         <button data-act="back" aria-label="Lùi 10 giây">
@@ -861,10 +862,11 @@
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z"/></svg>
         <input class="player__vol" type="range" min="0" max="100" value="70" aria-label="Âm lượng">
       </label>
+      <ol class="player__list" aria-label="Danh sách phát"></ol>
     </div>
 
     <!-- máy hát: đế gỗ sơn son viền vàng, đĩa than có nhãn Song Hỷ, cần đọc (thanh gạt) bằng đồng vàng -->
-    <button class="player__deck" aria-expanded="false" aria-controls="playerPanel" aria-label="Mở trình phát nhạc">
+    <button class="player__deck" aria-expanded="false" aria-controls="playerPanel" aria-label="Mở trình phát nhạc (nhấn giữ và kéo để di chuyển)">
       <svg class="deck" viewBox="0 0 64 64" aria-hidden="true">
         <defs>
           <linearGradient id="dkWood" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#a1121f"/><stop offset=".55" stop-color="#6e0812"/><stop offset="1" stop-color="#46040b"/></linearGradient>
