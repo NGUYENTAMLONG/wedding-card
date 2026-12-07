@@ -24,6 +24,7 @@ Landing Pages/
 │   └── (nhạc dùng chung ../assets/musics/)
 ├── style-4/              # Mẫu 4: Minimalism Nâu — tối giản be/nâu, cành hoa khô SVG, album trượt, nút "Lưu QR"
 ├── style-5/              # Mẫu 5: Truyền thống Á Đông (đỏ son, vàng kim) — đang làm theo Dàn_ý_các_section.md
+├── style-6/              # Mẫu 6: Hồng phấn & đỏ hồng #AF4248 — theo Dàn_ý_các_section_rút_gọn.md (đang làm)
 ├── assets/               # Ảnh/nhạc gốc bạn tải về (nguồn để tối ưu, không dùng trực tiếp)
 └── style-N/ ...          # Mẫu tiếp theo: copy cấu trúc style-1
 ```
@@ -78,6 +79,11 @@ Toàn bộ chữ (tên, gia đình, địa chỉ, giờ, chuyện tình, số t�
 - Đã có: 1. Bìa (cửa trăng, Song Hỷ, mẫu đơn & hạc) · 2. Lời mời (bút viết tên) · 3. Cô dâu & Chú rể (ô cửa vòm, pháo hoa) · 4. Chuyện tình (đường mây tự vẽ, trăng đoàn viên).
 - Nền `bg-pattern.webp` là ô lát 930×1436 cắt đúng chu kỳ hoa văn → lặp liền mạch.
 - `tools/handwriting.py`: sinh nét chữ tên viết tay (cần `fonttools` + font Pinyon Script, Imperial Script).
+
+## Style 6 — Hồng phấn (đang làm, theo dàn ý rút gọn)
+- Đã có: 1. Bìa hai cánh gập + dấu sáp (chạm dấu → nứt đôi, hai cánh mở) · 2. Save the Date (vòng hoa, ảnh vòm, ngày giờ, địa điểm).
+- `tools/cover.py`: tách `Bìa_1.png` thành cánh trái/phải, ruột thiệp & dấu sáp (vá giấy dưới dấu, xoá bóng cánh trái đổ lên cánh phải).
+- `tools/images.py`: cắt sát vòng hoa, thu nhỏ ảnh cưới.
 
 ## Chạy thử
 `python3 -m http.server` rồi vào http://localhost:8000 (nên chạy qua server: bản đồ, sao chép số tài khoản cần http/https).
