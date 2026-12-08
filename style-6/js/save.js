@@ -29,14 +29,15 @@
   // ---------- Cánh hoa rơi chậm trong section ----------
   const save = $(".save");
   const PETAL = `<svg viewBox="0 0 20 20"><path d="M10 1C15 3 18 8 16 14C14 18.5 8 19.5 5 16C1.5 12 3 4 10 1Z" fill="#f4bfc4"/><path d="M10 1C9 7 8.5 12 5 16" stroke="#e39aa1" stroke-width=".8" fill="none"/></svg>`;
-  function petals() {
+  // dùng chung: section nào muốn có cánh hoa rơi thì gọi window.fallPetals(khung, số cánh)
+  function petals(box = save, n = 9) {
     if (reduce) return;
-    for (let i = 0; i < 9; i++) {
+    for (let i = 0; i < n; i++) {
       const p = document.createElement("div");
       p.className = "petal"; p.innerHTML = PETAL; p.setAttribute("aria-hidden", "true");
-      save.appendChild(p);
+      box.appendChild(p);
       const fall = () => {
-        const w = save.clientWidth, h = save.clientHeight, s = rand(0.6, 1.15);
+        const w = box.clientWidth, h = box.clientHeight, s = rand(0.6, 1.15);
         gsap.set(p, { x: rand(0, w), y: -30, scale: s, rotation: rand(0, 360), autoAlpha: rand(0.55, 0.9) });
         const dur = rand(14, 22) * (h / 1400);
         gsap.to(p, { y: h + 30, duration: dur, ease: "none", onComplete: fall });
@@ -46,6 +47,7 @@
       gsap.delayedCall(rand(0, 12), fall);
     }
   }
+  window.fallPetals = petals;
 
   // ---------- Trạng thái chờ (trước khi mở bìa) ----------
   if (!reduce) {

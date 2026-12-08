@@ -4,6 +4,21 @@ const $$ = (s, root = document) => [...root.querySelectorAll(s)];
 const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
 const rand = (a, b) => a + Math.random() * (b - a);
 
+// ---------- Nhạc nền lặp lại: trình duyệt chặn tự phát khi chưa có thao tác → thử phát ngay, bị chặn thì phát ở lần chạm/phím đầu tiên (thường là chạm dấu sáp) ----------
+(() => {
+  const bgm = $("#bgm");
+  if (!bgm) return;
+  const GESTURES = ["pointerdown", "pointerup", "touchend", "click", "keydown"];
+  let wasPlaying = false;
+  const start = () => bgm.play().then(() => GESTURES.forEach((t) => removeEventListener(t, start, true))).catch(() => {});
+  GESTURES.forEach((t) => addEventListener(t, start, true));
+  start();
+  // ẩn tab / khoá màn hình thì tạm dừng, quay lại thì phát tiếp
+  document.addEventListener("visibilitychange", () => {
+    if (document.hidden) { wasPlaying = !bgm.paused; bgm.pause(); } else if (wasPlaying) bgm.play().catch(() => {});
+  });
+})();
+
 (() => {
   if ("scrollRestoration" in history) history.scrollRestoration = "manual";
   scrollTo(0, 0);
