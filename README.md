@@ -25,6 +25,7 @@ Landing Pages/
 ├── style-4/              # Mẫu 4: Minimalism Nâu — tối giản be/nâu, cành hoa khô SVG, album trượt, nút "Lưu QR"
 ├── style-5/              # Mẫu 5: Truyền thống Á Đông (đỏ son, vàng kim) — đang làm theo Dàn_ý_các_section.md
 ├── style-6/              # Mẫu 6: Hồng phấn & đỏ hồng #AF4248 — theo Dàn_ý_các_section_rút_gọn.md (đang làm)
+├── style-8/              # Mẫu 8: Golden Hour — thiệp như thước phim (vé xé cuống, leader 3·2·1, clapper, cuộn phim); ảnh xuất bằng tools/images.sh
 ├── assets/               # Ảnh/nhạc gốc bạn tải về (nguồn để tối ưu, không dùng trực tiếp)
 └── style-N/ ...          # Mẫu tiếp theo: copy cấu trúc style-1
 ```
@@ -87,3 +88,8 @@ Toàn bộ chữ (tên, gia đình, địa chỉ, giờ, chuyện tình, số t�
 
 ## Chạy thử
 `python3 -m http.server` rồi vào http://localhost:8000 (nên chạy qua server: bản đồ, sao chép số tài khoản cần http/https).
+
+## Style 8 — Golden Hour
+- Toàn bộ nội dung trong `style-8/index.html`, logic trong `style-8/js/main.js` (vé, nhạc, lịch, đếm ngược, bản đồ, cuộn phim).
+- Tên khách trên vé: `.../style-8/?to=Anh%20Tuấn`.
+- Ảnh: `sh style-8/tools/images.sh` (cần ffmpeg) xuất từ `assets/wedding_images/`.

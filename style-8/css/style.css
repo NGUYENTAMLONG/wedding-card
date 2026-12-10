@@ -1,0 +1,283 @@
+/* ===== Style 8 — Golden Hour: thiệp cưới như một thước phim (nâu espresso, kem, vàng nắng chiều) ===== */
+:root {
+  --ink: #1a120d;
+  --ink-2: #261a13;
+  --cream: #f3e6cf;
+  --cream-dim: rgba(243, 230, 207, .72);
+  --gold: #d9a55b;
+  --gold-light: #f6d79a;
+  --rust: #b5653a;
+  --line: rgba(217, 165, 91, .35);
+  --f-title: "Playfair Display", Georgia, serif;
+  --f-body: "Cormorant Garamond", Georgia, serif;
+  --f-mono: "Courier Prime", "Courier New", monospace;
+  --f-script: "Pinyon Script", cursive;
+  --page-w: 480px;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+body {
+  margin: 0; color: var(--cream); font: 500 1.15rem/1.6 var(--f-body);
+  background: radial-gradient(120% 60% at 50% 0%, #3a2618 0%, var(--ink) 60%) fixed, var(--ink);
+  -webkit-font-smoothing: antialiased;
+}
+body.is-locked { overflow: hidden; }
+[hidden] { display: none !important; }
+img { display: block; max-width: 100%; height: auto; }
+h1, h2, h3, p, figure, dl, dd, ol { margin: 0; padding: 0; }
+button { font: inherit; color: inherit; }
+:focus-visible { outline: 1.5px solid var(--gold); outline-offset: 4px; }
+
+/* Hạt film: SVG nhiễu tĩnh, chỉ dịch chuyển (transform) nên không vẽ lại — rẻ cho máy yếu */
+.grain {
+  position: fixed; inset: -50%; z-index: 90; pointer-events: none; opacity: .09;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  animation: grain .8s steps(4) infinite;
+}
+@keyframes grain { 0% { transform: translate(0, 0); } 25% { transform: translate(-3%, 2%); } 50% { transform: translate(2%, -3%); } 75% { transform: translate(-2%, -1%); } }
+
+main { max-width: var(--page-w); margin: 0 auto; overflow: hidden; }
+section { position: relative; padding: 96px 22px; text-align: center; }
+
+/* Tiêu đề section: kiểu danh đề phim */
+.head { margin-bottom: 40px; }
+.head__kicker { font: 700 .72rem var(--f-mono); letter-spacing: .38em; text-transform: uppercase; color: var(--gold); }
+.head__kicker::before, .head__kicker::after { content: "—"; margin: 0 .7em; opacity: .6; }
+.head__title {
+  margin-top: 8px; font: italic 500 clamp(2.4rem, 11vw, 3.2rem)/1.1 var(--f-title);
+  background: linear-gradient(180deg, #fff3d6 0%, var(--gold-light) 40%, var(--gold) 75%, #a8743a 100%);
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+.head__note { margin-top: 10px; font-style: italic; color: var(--cream-dim); font-size: 1rem; }
+
+.btn {
+  display: inline-block; margin-top: 28px; padding: .8em 1.9em; border: 1px solid var(--gold); border-radius: 999px;
+  font: 700 .74rem var(--f-mono); letter-spacing: .22em; text-transform: uppercase; text-decoration: none;
+  color: var(--ink); background: linear-gradient(180deg, var(--gold-light), var(--gold)); cursor: pointer;
+  box-shadow: 0 8px 24px rgba(217, 165, 91, .25); transition: transform .25s, box-shadow .25s;
+}
+.btn:hover { transform: translateY(-2px); box-shadow: 0 12px 30px rgba(217, 165, 91, .4); }
+.btn--ghost { color: var(--gold-light); background: transparent; box-shadow: none; }
+
+/* ================= 1. BÌA — vé xem phim ================= */
+.cover {
+  position: fixed; inset: 0; z-index: 80; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 22px;
+  padding: 24px 18px calc(24px + env(safe-area-inset-bottom)); overflow: hidden;
+  background: radial-gradient(90% 55% at 50% 0%, rgba(246, 215, 154, .22), transparent 70%), radial-gradient(140% 80% at 50% 110%, #3b2414, var(--ink) 65%);
+}
+.cover__beam {   /* luồng sáng máy chiếu từ trên xuống */
+  position: absolute; top: -10%; left: 50%; width: 140%; height: 80%; translate: -50% 0; pointer-events: none;
+  background: conic-gradient(from 165deg at 50% 0%, transparent 0deg, rgba(255, 228, 170, .16) 15deg, rgba(255, 228, 170, .05) 30deg, transparent 31deg);
+  animation: beam 5s ease-in-out infinite alternate;
+}
+@keyframes beam { to { opacity: .55; } }
+.cover__studio { position: relative; font: 700 .72rem var(--f-mono); letter-spacing: .34em; text-transform: uppercase; color: var(--gold); }
+.cover__studio span { display: block; margin-top: 6px; font: italic 500 1rem var(--f-body); letter-spacing: .06em; text-transform: none; color: var(--cream-dim); }
+.cover__hint { position: relative; font: italic 500 1rem var(--f-body); color: var(--cream-dim); animation: hint 2.2s ease-in-out infinite; }
+@keyframes hint { 50% { opacity: .45; } }
+
+.ticket {
+  position: relative; display: flex; width: min(100%, 400px); color: #3a2414;
+  filter: drop-shadow(0 22px 40px rgba(0, 0, 0, .55));
+}
+.ticket__main {
+  flex: 1; padding: 26px 20px 22px 24px; border-radius: 14px 0 0 14px; text-align: left;
+  background: linear-gradient(135deg, #fbf1dc, #f0dcb4 60%, #e6c992);
+}
+.ticket__kicker { font: 700 .62rem var(--f-mono); letter-spacing: .2em; text-transform: uppercase; color: var(--rust); }
+.ticket__title { margin: 10px 0 8px; font: 500 2.4rem/1 var(--f-script); color: #4a2a14; }
+.ticket__title span { display: block; }
+.ticket__title em { display: block; margin: 2px 0 2px 1.2em; font: italic 500 1.4rem var(--f-title); color: var(--rust); }
+.ticket__film { font: italic 500 1rem/1.35 var(--f-body); color: #6b4426; }
+.ticket__info { display: grid; grid-template-columns: repeat(4, auto); justify-content: space-between; gap: 8px; margin-top: 16px; padding-top: 12px; border-top: 1px dashed rgba(90, 50, 20, .35); }
+.ticket__info dt { font: 700 .55rem var(--f-mono); letter-spacing: .16em; text-transform: uppercase; color: #9a6a3e; }
+.ticket__info dd { font: 700 .86rem var(--f-mono); color: #3a2414; }
+.ticket__guest { margin-top: 12px; font: italic 500 1rem var(--f-body); color: #6b4426; }
+.ticket__guest strong { font-style: normal; color: var(--rust); }
+.ticket__stub {
+  position: relative; display: flex; flex-direction: column; align-items: center; justify-content: space-between; gap: 10px;
+  width: 92px; padding: 18px 8px; border: 0; border-left: 2px dashed rgba(90, 50, 20, .45); border-radius: 0 14px 14px 0; cursor: pointer;
+  background: linear-gradient(135deg, #f0dcb4, #ddb877); transform-origin: 0 100%;
+  -webkit-mask: radial-gradient(circle at 0 0, transparent 9px, #000 9.5px) top / 100% 51% no-repeat, radial-gradient(circle at 0 100%, transparent 9px, #000 9.5px) bottom / 100% 51% no-repeat;
+          mask: radial-gradient(circle at 0 0, transparent 9px, #000 9.5px) top / 100% 51% no-repeat, radial-gradient(circle at 0 100%, transparent 9px, #000 9.5px) bottom / 100% 51% no-repeat;
+}
+.ticket__no { font: 700 .62rem var(--f-mono); letter-spacing: .12em; color: #8a5a30; writing-mode: vertical-rl; }
+.ticket__tear { font: 700 .7rem/1.4 var(--f-mono); letter-spacing: .1em; text-transform: uppercase; color: var(--rust); }
+.ticket__barcode { width: 60px; height: 18px; stroke: #3a2414; stroke-width: 1.2; }
+.ticket__stub:hover .ticket__tear, .ticket__stub:focus-visible .ticket__tear { color: #7a3a16; }
+
+/* film leader 3·2·1 */
+.leader { position: absolute; inset: 0; z-index: 3; display: grid; place-items: center; background: #d8cdb8; opacity: 0; visibility: hidden; }
+.leader svg { position: absolute; width: min(80vw, 420px); fill: none; stroke: #2a1d14; stroke-width: 1.5; }
+.leader__sweep { fill: rgba(42, 29, 20, .18); stroke: none; }
+.leader__num { position: relative; font: 700 9rem/1 var(--f-mono); color: #2a1d14; }
+
+/* ================= 2. SAVE THE DATE ================= */
+.save { padding: 0 0 80px; }
+.save__frame { position: relative; overflow: hidden; aspect-ratio: 3 / 4.2; background: #000; }
+.save__frame::before, .save__frame::after {   /* dải letterbox điện ảnh */
+  content: ""; position: absolute; left: 0; right: 0; z-index: 2; height: 7%; background: #000;
+}
+.save__frame::before { top: 0; } .save__frame::after { bottom: 0; }
+.save__img { width: 100%; height: 100%; object-fit: cover; transform-origin: 50% 40%; }
+.save__leak {   /* vệt loé sáng phim (light leak) */
+  position: absolute; inset: 0; z-index: 1; mix-blend-mode: screen; pointer-events: none;
+  background: radial-gradient(60% 40% at 90% 20%, rgba(255, 140, 60, .45), transparent 70%), radial-gradient(50% 35% at 0% 80%, rgba(255, 200, 120, .3), transparent 70%),
+              linear-gradient(180deg, transparent 40%, rgba(26, 18, 13, .85) 88%);
+}
+.save__caption { position: absolute; left: 0; right: 0; bottom: 10%; z-index: 3; padding: 0 18px; }
+.save__kicker { font: 700 .72rem var(--f-mono); letter-spacing: .4em; text-transform: uppercase; color: var(--gold-light); }
+.save__title { font: 400 clamp(3.4rem, 16vw, 4.6rem)/1.1 var(--f-script); color: #fff3dc; text-shadow: 0 4px 24px rgba(0, 0, 0, .5); }
+.save__date { display: flex; justify-content: center; align-items: baseline; gap: .3em; font: 500 clamp(2rem, 9vw, 2.6rem)/1 var(--f-title); letter-spacing: .06em; }
+.save__date i { font-style: normal; color: var(--gold); }
+.save__sub { margin-top: 10px; font: 700 .72rem var(--f-mono); letter-spacing: .2em; text-transform: uppercase; color: var(--cream-dim); }
+.save__quote { padding: 48px 26px 0; font: italic 500 1.25rem/1.55 var(--f-body); color: var(--cream-dim); }
+.scroll-cue { display: inline-block; margin-top: 34px; font: 700 .62rem var(--f-mono); letter-spacing: .3em; text-transform: uppercase; color: var(--gold); }
+.scroll-cue::after { content: ""; display: block; width: 1px; height: 38px; margin: 10px auto 0; background: linear-gradient(var(--gold), transparent); animation: cue 1.8s ease-in-out infinite; transform-origin: top; }
+@keyframes cue { 0% { transform: scaleY(0); } 60% { transform: scaleY(1); opacity: 1; } 100% { transform: scaleY(1); opacity: 0; } }
+
+/* ================= 3. STARRING ================= */
+.cast__list { display: grid; gap: 18px; }
+.cast__and { font: 400 3.4rem/1 var(--f-script); color: var(--gold); }
+.poster { padding: 12px 12px 22px; background: linear-gradient(180deg, #2c1f16, #20160f); border: 1px solid var(--line); border-radius: 4px; box-shadow: 0 20px 40px rgba(0, 0, 0, .35); }
+.poster__img { overflow: hidden; aspect-ratio: 4 / 5; border-radius: 2px; }
+.poster__img img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 25%; filter: sepia(.18) saturate(1.05); transition: transform 1.2s ease; }
+.poster:hover .poster__img img { transform: scale(1.04); }
+.poster__role { margin-top: 18px; font: 700 .66rem var(--f-mono); letter-spacing: .3em; text-transform: uppercase; color: var(--gold); }
+.poster__name { margin-top: 4px; font: 500 1.9rem/1.2 var(--f-title); color: #fff3dc; }
+.poster__bio { margin-top: 10px; padding: 0 8px; color: var(--cream-dim); font-size: 1.08rem; }
+
+/* ================= 4. LỜI MỜI ================= */
+.invite { background: linear-gradient(180deg, transparent, rgba(217, 165, 91, .06) 30%, transparent); }
+.families { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.family p { font-size: 1.08rem; line-height: 1.45; }
+.family__side { margin-bottom: 8px; font: 700 .68rem/1 var(--f-mono) !important; letter-spacing: .3em; text-transform: uppercase; color: var(--gold); }
+.family__addr { margin-top: 8px; font-size: .92rem !important; font-style: italic; color: var(--cream-dim); }
+.invite__photo { width: min(72%, 280px); margin: 40px auto 34px; padding: 8px; border: 1px solid var(--line); border-radius: 160px 160px 6px 6px; }
+.invite__photo img { aspect-ratio: 3 / 4; object-fit: cover; border-radius: 152px 152px 2px 2px; }
+.invite__text p + p { margin-top: 16px; }
+.invite__text strong { color: var(--gold-light); font-weight: 600; }
+.invite__text small { font-size: .95rem; color: var(--cream-dim); font-style: italic; }
+.invite__names { font: 400 2.5rem/1.15 var(--f-script); color: #fff3dc; }
+.invite__names span { display: block; }
+.invite__names em { display: block; font: italic 500 1.4rem var(--f-title); color: var(--gold); }
+
+/* ================= 5. LỊCH TRÌNH — clapper ================= */
+.scenes { list-style: none; display: grid; gap: 22px; }
+.scene { position: relative; padding: 0 20px 22px; background: #f3e6cf; color: #2a1d14; border-radius: 4px; box-shadow: 0 16px 34px rgba(0, 0, 0, .35); text-align: left; }
+.clapper { position: relative; height: 30px; margin: 0 -20px 16px; background: #1a120d; perspective: 300px; }
+.clapper::before, .clapper i {   /* sọc trắng – đen của bảng clapper */
+  content: ""; position: absolute; left: 0; right: 0; height: 15px;
+  background: repeating-linear-gradient(-55deg, #1a120d 0 14px, #f3e6cf 14px 28px);
+}
+.clapper::before { bottom: 0; }
+.clapper i { top: 0; transform-origin: 0 100%; transform: rotate(-14deg); border-radius: 2px; }
+.scene.is-clapped .clapper i { animation: clap .45s cubic-bezier(.6, 0, .4, 1) forwards; }
+@keyframes clap { 0% { transform: rotate(-14deg); } 70% { transform: rotate(1deg); } 100% { transform: rotate(0); } }
+.scene__no { font: 700 .66rem var(--f-mono); letter-spacing: .22em; text-transform: uppercase; color: var(--rust); }
+.scene__time { position: absolute; right: 20px; top: 46px; font: 700 1.5rem var(--f-mono); color: #2a1d14; }
+.scene__name { margin-top: 6px; font: 500 1.6rem/1.2 var(--f-title); }
+.scene__desc { margin-top: 6px; font-size: 1.08rem; line-height: 1.45; color: #5a4030; }
+
+/* ================= 6. LỊCH + ĐẾM NGƯỢC ================= */
+.month { padding: 22px 16px 18px; border: 1px solid var(--line); border-radius: 8px; background: rgba(0, 0, 0, .18); }
+.month__dow, .month__days { display: grid; grid-template-columns: repeat(7, 1fr); }
+.month__dow span { padding-bottom: 10px; font: 700 .66rem var(--f-mono); letter-spacing: .1em; color: var(--gold); }
+.month__days span { display: grid; place-items: center; aspect-ratio: 1; font: 500 1.05rem var(--f-title); color: var(--cream-dim); }
+.month__days .is-day { position: relative; color: var(--ink); font-weight: 700; }
+.month__days .is-day::before {   /* trái tim đánh dấu ngày cưới */
+  content: ""; position: absolute; inset: 6%; z-index: -1; background: var(--gold);
+  clip-path: polygon(50% 92%, 8% 50%, 6% 26%, 22% 9%, 40% 11%, 50% 24%, 60% 11%, 78% 9%, 94% 26%, 92% 50%);
+  animation: beat 1.4s ease-in-out infinite;
+}
+.month__days .is-day { isolation: isolate; }
+@keyframes beat { 0%, 100% { transform: scale(1); } 15% { transform: scale(1.14); } 30% { transform: scale(1); } 45% { transform: scale(1.08); } }
+.countdown { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-top: 26px; }
+.countdown div { padding: 14px 4px 10px; border: 1px solid var(--line); border-radius: 6px; background: linear-gradient(180deg, rgba(217, 165, 91, .12), transparent); }
+.countdown b { display: block; font: 700 1.9rem/1 var(--f-mono); color: var(--gold-light); font-variant-numeric: tabular-nums; }
+.countdown span { font: 700 .6rem var(--f-mono); letter-spacing: .2em; text-transform: uppercase; color: var(--cream-dim); }
+.countdown__done { margin-top: 18px; font-style: italic; color: var(--gold-light); }
+
+/* ================= 7. ĐỊA ĐIỂM ================= */
+.loc__tabs { display: inline-flex; padding: 4px; border: 1px solid var(--line); border-radius: 999px; margin-bottom: 20px; }
+.loc__tabs button { padding: .6em 1.1em; border: 0; border-radius: 999px; background: none; cursor: pointer; font: 700 .68rem var(--f-mono); letter-spacing: .12em; text-transform: uppercase; color: var(--cream-dim); transition: background .3s, color .3s; }
+.loc__tabs [aria-selected="true"] { background: var(--gold); color: var(--ink); }
+.loc__card { padding: 22px 16px; border: 1px solid var(--line); border-radius: 8px; background: rgba(0, 0, 0, .18); }
+.loc__name { font: 500 1.6rem/1.2 var(--f-title); color: #fff3dc; }
+.loc__addr { margin-top: 6px; color: var(--cream-dim); }
+.loc__map { margin-top: 18px; overflow: hidden; aspect-ratio: 4 / 3; border-radius: 6px; border: 1px solid var(--line); filter: sepia(.35) saturate(.9); }
+.loc__map iframe { width: 100%; height: 100%; border: 0; }
+
+/* ================= 8. ALBUM — cuộn phim ================= */
+.reel { padding-left: 0; padding-right: 0; }
+.reel .head { padding: 0 22px; }
+.strip {
+  position: relative; display: flex; gap: 10px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; overscroll-behavior-x: contain;
+  padding: 26px 22px; background: #0d0907;
+  /* lỗ răng cưa hai mép cuộn phim */
+  background-image: radial-gradient(circle, #3b2a1e 0 3.5px, transparent 4px), radial-gradient(circle, #3b2a1e 0 3.5px, transparent 4px);
+  background-size: 22px 18px; background-position: 0 1px, 0 calc(100% - 1px); background-repeat: repeat-x;
+  background-attachment: local;
+}
+.strip::-webkit-scrollbar { display: none; }
+.strip figure { flex: none; width: 70%; scroll-snap-align: center; aspect-ratio: 3 / 4; overflow: hidden; border-radius: 2px; cursor: zoom-in; }
+.strip img { width: 100%; height: 100%; object-fit: cover; filter: sepia(.15); transition: transform .6s, filter .6s; }
+.strip figure:hover img { transform: scale(1.04); filter: none; }
+.strip__nav { display: flex; align-items: center; justify-content: center; gap: 18px; margin-top: 18px; }
+.strip__nav button { width: 42px; height: 42px; border: 1px solid var(--line); border-radius: 50%; background: none; cursor: pointer; font-size: 1.5rem; line-height: 1; color: var(--gold-light); }
+.strip__count { font: 700 .8rem var(--f-mono); letter-spacing: .2em; color: var(--cream-dim); min-width: 5.5em; }
+
+/* ================= 9. THE END ================= */
+.end { padding: 110px 22px 120px; overflow: hidden; }
+.end__bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: .32; filter: sepia(.3); }
+.end::before { content: ""; position: absolute; inset: 0; z-index: 1; background: linear-gradient(180deg, var(--ink) 0%, rgba(26, 18, 13, .4) 35%, rgba(26, 18, 13, .6) 70%, var(--ink) 100%); }
+.end__inner { position: relative; z-index: 2; }
+.end__title { font: 400 clamp(3.6rem, 17vw, 4.8rem)/1.1 var(--f-script); color: #fff3dc; }
+.end__text { margin-top: 14px; font-size: 1.2rem; color: var(--cream); }
+.credits {
+  position: relative; height: 230px; margin: 42px auto 30px; overflow: hidden;
+  -webkit-mask: linear-gradient(transparent, #000 22%, #000 78%, transparent); mask: linear-gradient(transparent, #000 22%, #000 78%, transparent);
+}
+.credits__roll { animation: roll 16s linear infinite; animation-play-state: paused; }
+.end.is-in .credits__roll { animation-play-state: running; }
+.credits__roll p { margin: 18px 0; font: 500 1.25rem/1.3 var(--f-title); color: #fff3dc; }
+.credits__roll span { display: block; font: 700 .62rem var(--f-mono); letter-spacing: .3em; text-transform: uppercase; color: var(--gold); }
+@keyframes roll { from { transform: translateY(230px); } to { transform: translateY(-100%); } }
+.end__fin { font: italic 500 2.6rem var(--f-title); letter-spacing: .04em; color: var(--gold-light); }
+.end__sign { margin-top: 6px; font: 400 2rem var(--f-script); color: var(--cream); }
+
+/* ================= Nhạc ================= */
+.music {
+  position: fixed; z-index: 85; left: max(14px, calc(50vw - var(--page-w) / 2 + 14px)); bottom: calc(14px + env(safe-area-inset-bottom));
+  width: 48px; height: 48px; padding: 0; border: 1px solid var(--gold); border-radius: 50%; cursor: pointer;
+  background: rgba(26, 18, 13, .85); box-shadow: 0 8px 20px rgba(0, 0, 0, .45);
+}
+.music svg { width: 100%; height: 100%; fill: none; stroke: var(--gold-light); stroke-width: 1.6; animation: reel 3s linear infinite paused; }
+.music[aria-pressed="true"] svg { animation-play-state: running; }
+@keyframes reel { to { transform: rotate(360deg); } }
+.music__now {
+  position: absolute; left: 58px; top: 50%; translate: 0 -50%; padding: .35em .9em; white-space: nowrap; pointer-events: none;
+  font: italic 500 1rem var(--f-body); color: var(--gold-light); background: rgba(26, 18, 13, .9); border: 1px solid var(--line); border-radius: 999px;
+  opacity: 0; transition: opacity .5s;
+}
+.music__now.is-on { opacity: 1; }
+
+/* ================= Phóng ảnh ================= */
+.lightbox { width: 100vw; max-width: none; height: 100dvh; max-height: none; margin: 0; padding: 0; border: 0; background: rgba(10, 7, 5, .94); }
+.lightbox[open] { display: grid; place-items: center; }
+.lightbox::backdrop { background: transparent; }
+.lightbox img { max-width: 94vw; max-height: 88dvh; width: auto; border: 6px solid #f3e6cf; border-bottom-width: 26px; }
+.lightbox__close { position: absolute; top: 14px; right: 14px; width: 44px; height: 44px; border: 1px solid var(--line); border-radius: 50%; background: none; color: var(--cream); font-size: 1.6rem; cursor: pointer; }
+
+/* Màn rộng: ảnh album nhỏ lại, diễn viên đứng cạnh nhau */
+@media (min-width: 520px) {
+  .strip figure { width: 46%; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .grain, .cover__beam, .cover__hint, .scroll-cue::after, .month__days .is-day::before, .music svg { animation: none; }
+  .credits__roll { animation: none; }
+  .credits { height: auto; -webkit-mask: none; mask: none; }
+}
